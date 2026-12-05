@@ -31,10 +31,6 @@ class Kernel extends ConsoleKernel
             ->everyTenMinutes()
             ->withoutOverlapping(120);
 
-        $schedule->command('crawler:data --function=crawler_images')
-            ->everyTenMinutes()
-            ->withoutOverlapping(360);
-
         $schedule->command('sitemap:create --function=sitemap')
             ->daily()
             ->withoutOverlapping(1440);

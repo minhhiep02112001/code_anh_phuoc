@@ -135,108 +135,42 @@ class ConvertData extends Command
             if (!empty($data_update)) {
                 DB::table('st_post')->where('id', $post->id)->update($data_update);
                 Crawler::where('id', $data->id)->update(['relate_id' => $post->id,  'is_status' => 2]);
+                $this->convert_images($post->id);
                 echo "\n Done {$post->id} status {$post->is_status}";
             }
         }
         die("Done All");
     }
-
-    // php artisan convert:data --function=public_data
-    public function public_data()
+    // php artisan convert:data --function=convert_images
+    public function convert_images($post_id)
     {
-        $posts = Post::get();
+        $datas = Media::where('post_id', $post_id)->where('is_crawler', 0)->whereNotNull('crawler_href')->get();
+        $post = Post::find($post_id);
+        foreach ($datas as $k => $item) {
+            $thumb =  $this->resizeGoogleImageUrl($item->crawler_href);
 
-        foreach ($posts as $item) {
-            $item->title = mb_convert_case($item->title, MB_CASE_TITLE, 'UTF-8');
-            $item->save();
-            echo "\n Success {$item->id} -- {$item->title}";
-        }
-    }
-
-    public function getRandomTheme()
-    {
-        $arr = config('theme_colors.colors');
-        // Kiểm tra xem mảng có phần tử hay không
-        if (empty($arr)) {
-            return []; // Trả về null nếu mảng rỗng
-        }
-
-        // Lấy ngẫu nhiên một phần tử trong mảng
-        return $arr[array_rand($arr)];
-    }
-
-
-    // php artisan convert:data --function=convertPath
-    public function convertPath()
-    {
-        $allPost = Post::where('is_thumbnail', 1)->get();
-        foreach ($allPost as $post) {
-            $this->convertImageThumbnail($post->id, $post->thumbnail);
-        }
-    }
-
-    // php artisan convert:data --function=convertSlugCrawler
-    public function convertSlugCrawler()
-    {
-        $allPost = Crawler::where('slug', '')->orWhere('slug', null)->get();
-        foreach ($allPost as $post) {
-            $post->slug = \Str::slug($post->key_word);
-            $post->save();
-            echo "\nDone {$post->key_word}";
-        }
-    }
-
-
-    // php artisan convert:data --function=convertComment
-    public function convertComment()
-    {
-        $allComment = Comment::get();
-        foreach ($allComment as $comment) {
-            // random created_at từ 1 năm trước tới bây giờ
-            // Timestamp ngẫu nhiên trong 1 năm gần đây
-            $randomDate = Carbon::now()->addDays(
-                rand(1, 365 * 24 * 60 * 60)
-            );
-            $comment->created_at = $randomDate;
-            $comment->updated_at = $randomDate; // nên đồng bộ
-            $comment->save();
-            echo "\nDone {$comment->id}";
-        }
-    }
-
-    public function convertImageThumbnail($postId, $thumb)
-    {
-        DB::table('st_post')->where('id', $postId)->update(['is_thumbnail' => 2]);
-        if (empty($thumb)) return;
-        // Chuẩn hoá path storage
-        $thumbnail = ltrim(str_replace('storage/', '', $thumb), '/');
-        $storage = Storage::disk('public');
-        $width = $height = 0;
-        if ($storage->exists($thumbnail)) [$width, $height] = getimagesize($storage->path($thumbnail));
-        // Ảnh ngang → giữ nguyên
-        if ($width > $height) return;
-        // Ảnh dọc → tìm ảnh ngang lớn nhất trong media
-        $medias = Media::where('post_id', $postId)->where('type', 'photo')->get();
-        if ($medias->isEmpty()) return;
-        foreach ($medias as $media) {
-            $mediaThumbTemp = '';
-            if (empty($media->thumbnail)) continue;
-            $mediaThumb = ltrim(str_replace('storage/', '', $media->thumbnail), '/');
-            if (!$storage->exists($mediaThumb)) {
-                if (empty($media->crawler_href)) continue;
-                $mediaThumbTemp = saveImageUrlStorage($media->crawler_href, dirname(ltrim(str_replace('storage/', '', $media->thumbnail), '/')), 'test-' . basename($media->thumbnail));
-                $mediaThumb = ltrim(str_replace('storage/', '', $mediaThumbTemp), '/');
+            if (!empty($thumb)) {
+                $path = saveImageUrlStorage($thumb, "photos/images/{$post->slug}", "{$item->type}-{$item->id}.jpg");
+                if (empty($path)) {
+                    DB::table('st_post_images')->where('id', $item->id)->delete();
+                    continue;
+                }
+                $thumbnail = str_replace(['storage', '//'], '', trim($path, '/'));
+                if (Storage::disk('public')->exists($thumbnail)) {
+                    $dataUpdate = ['is_crawler' => 1, 'thumbnail' => "/{$path}", 'position' => $k];
+                } else {
+                    $dataUpdate = ['is_crawler' => 2, 'position' => $k];
+                }
+                DB::table('st_post_images')->where('id', $item->id)->update($dataUpdate);
+                echo "\n Done {$item->id} {$path}";
             }
-            [$w, $h] = getimagesize($storage->path($mediaThumb));
 
-            if ($w > $h && $w > $width && $width = $w) {
-                $crawler_href = strtok($media->crawler_href, '=') . '=s1200';
-                saveImageUrlStorage($crawler_href, dirname(ltrim(str_replace('storage/', '', $thumb), '/')), basename($thumb));
-                DB::table('st_post')->where('id', $postId)->update(['is_thumbnail' => 0]);
-                echo "\n Done {$media->id} $crawler_href";
-            }
-            if (!empty($mediaThumbTemp)) $storage->delete(ltrim(str_replace('storage/', '', $mediaThumbTemp), '/'));
+            echo "\n Done  Post_id {$post_id}";
         }
-        return;
+    }
+    private function resizeGoogleImageUrl(string $url, int $size = 1000): string
+    {
+        $url = preg_replace('/=.*/', "=s{$size}", $url);
+        return $url;
     }
 }
