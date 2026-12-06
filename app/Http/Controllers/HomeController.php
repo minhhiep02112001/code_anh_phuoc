@@ -116,7 +116,7 @@ class HomeController extends Controller
             $data['abouts'] = $post->about()->get();
             $data['products'] = $post->product()->get();
         }
-        $view = $post->type == 'top_list' ? 'front_end.topList' : 'front_end.brand';
+        $view = $post->type == 'top_list' ? 'front_end.topList' : 'front_end.brand_new';
         return view($view, $data);
     }
 
