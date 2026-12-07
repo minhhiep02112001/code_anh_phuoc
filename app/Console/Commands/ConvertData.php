@@ -58,7 +58,7 @@ class ConvertData extends Command
     public function updatePost()
     {
         $datas = Crawler::where(['is_status' => 1])->get();
-
+        
         foreach ($datas as $data) {
             echo "\n\n Start: {$data->key_word}";
             $data->slug = \Str::slug($data->key_word);
@@ -151,6 +151,7 @@ class ConvertData extends Command
 
             if (!empty($thumb)) {
                 $path = saveImageUrlStorage($thumb, "photos/images/{$post->slug}", "{$item->type}-{$item->id}.jpg");
+               dd($path, $thumb);
                 if (empty($path)) {
                     DB::table('st_post_images')->where('id', $item->id)->delete();
                     continue;

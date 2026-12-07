@@ -17,9 +17,15 @@
         $todayHours = $timeSchedule[0]['hours'];
     }
     $postAddress = trim(str_replace(['Address', 'address'], '', $post->address ?? ''));
-    $postMapLink = $post->link_map ?: ($postAddress
-        ? 'https://www.google.com/maps/search/?api=1&query=' . urlencode($postAddress)
-        : '#');
+    $postMapLink =
+        $post->link_map ?:
+        ($postAddress
+            ? 'https://www.google.com/maps/search/?api=1&query=' . urlencode($postAddress)
+            : '#');
+    $brand2 = static fn(string $path): string => asset('brand_2/' . ltrim($path, '/'));
+    $config_website = getValueSetting('config_website');
+    $siteName = $config_website->website ?? ($post->title ?? config('app.name'));
+    $siteLogo = getImageThumb($config_website->logo_header ?? ($config_website->logo ?? ''));
 @endphp
 
 
@@ -34,52 +40,27 @@
     <meta name="format-detection" content="telephone=no">
     <meta name='robots' content='index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1' />
 
-    <!-- This site is optimized with the Yoast SEO plugin v26.6 - https://yoast.com/wordpress/plugins/seo/ -->
     @includes('front_end.block.config_seo_header')
-    <link rel='stylesheet' id='wpsl-styles-css'
-        href='https://fazolis.com/wp-content/plugins/wp-store-locator/css/styles.min.css?ver=2.2.261' media='all' />
-    <link rel='stylesheet' id='bootstrap-reboot-css'
-        href='https://fazolis.com/wp-content/themes/fatburger/assets/css/bootstrap-reboot.min.css?ver=1.0.0'
-        media='all' />
-    <link rel='stylesheet' id='bootstrap-grid-css'
-        href='https://fazolis.com/wp-content/themes/fatburger/assets/css/bootstrap-grid.min.css?ver=1.0.0'
-        media='all' />
-    <link rel='stylesheet' id='slick-css'
-        href='https://fazolis.com/wp-content/themes/fatburger/assets/css/slick.css?ver=1.0.0' media='all' />
-    <link rel='stylesheet' id='fancybox-css'
-        href='https://fazolis.com/wp-content/themes/fatburger/assets/css/fancybox.css?ver=1.0.0' media='all' />
-    <link rel='stylesheet' id='styles-css'
-        href='https://fazolis.com/wp-content/uploads/wp-less/fatburger/assets/less/style-9f7a63b164.css'
-        media='all' />
-    <link rel='stylesheet' id='main-css'
-        href='https://fazolis.com/wp-content/themes/fatburger/assets/css/style.css?ver=1.0.0' media='all' />
-    <link rel='stylesheet' id='theme-child-nouislider-css'
-        href='https://fazolis.com/wp-content/themes/fatburger-fzls/assets/css/nouislider.min.css?ver=7.1.5'
-        media='all' />
-    <link rel='stylesheet' id='theme-child-less-css'
-        href='https://fazolis.com/wp-content/uploads/wp-less/fatburger-fzls/assets/less/styles-7c0913bebb.css'
-        media='all' />
-    <script id="jquery-core-js" src="https://fazolis.com/wp-includes/js/jquery/jquery.min.js?ver=3.7.1"></script>
-    <script id="jquery-migrate-js" src="https://fazolis.com/wp-includes/js/jquery/jquery-migrate.min.js?ver=3.4.1"></script>
-    <script src="{{ asset('assets/js/brand_new.js') }}"></script>
-
-    <script id="wpso-front-scripts-js"
-        src="https://fazolis.com/wp-content/plugins/wp-sort-order/js/front-scripts.js?ver=2026120530"></script>
-    <link rel="https://api.w.org/" href="https://fazolis.com/wp-json/" />
-    <link rel="alternate" title="JSON" type="application/json"
-        href="https://fazolis.com/wp-json/wp/v2/wpsl_stores/1024050" />
-    <link rel="EditURI" type="application/rsd+xml" title="RSD" href="https://fazolis.com/xmlrpc.php?rsd" />
-    <link rel='shortlink' href='https://fazolis.com/?p=1024050' />
-    <link rel="icon" href="https://fazolis.com/wp-content/uploads/sites/8/2024/02/favicon-5.png" sizes="32x32" />
-    <link rel="icon" href="https://fazolis.com/wp-content/uploads/sites/8/2024/02/favicon-5.png" sizes="192x192" />
-    <link rel="apple-touch-icon" href="https://fazolis.com/wp-content/uploads/sites/8/2024/02/favicon-5.png" />
-    <meta name="msapplication-TileImage"
-        content="https://fazolis.com/wp-content/uploads/sites/8/2024/02/favicon-5.png" />
-    <link rel="stylesheet" href="{{ asset('assets/css/brand_new.css') }}">
+    <link rel='stylesheet' id='wpsl-styles-css' href='{{ $brand2('css/wpsl-styles.min.css') }}' media='all' />
+    <link rel='stylesheet' id='bootstrap-reboot-css' href='{{ $brand2('css/bootstrap-reboot.min.css') }}' media='all' />
+    <link rel='stylesheet' id='bootstrap-grid-css' href='{{ $brand2('css/bootstrap-grid.min.css') }}' media='all' />
+    <link rel='stylesheet' id='slick-css' href='{{ $brand2('css/slick.css') }}' media='all' />
+    <link rel='stylesheet' id='fancybox-css' href='{{ $brand2('css/fancybox.css') }}' media='all' />
+    <link rel='stylesheet' id='styles-css' href='{{ $brand2('css/style-less.css') }}' media='all' />
+    <link rel='stylesheet' id='main-css' href='{{ $brand2('css/style.css') }}' media='all' />
+    <link rel='stylesheet' id='theme-child-nouislider-css' href='{{ $brand2('css/nouislider.min.css') }}' media='all' />
+    <link rel='stylesheet' id='theme-child-less-css' href='{{ $brand2('css/fzls-styles.css') }}' media='all' />
+    <link rel='stylesheet' id='brand-custom-css' href='{{ $brand2('css/brand_custom.css') }}' media='all' />
+    <script id="jquery-core-js" src="{{ $brand2('js/jquery.min.js') }}"></script>
+    <script id="jquery-migrate-js" src="{{ $brand2('js/jquery-migrate.min.js') }}"></script>
+    <script>
+        window.__BRAND2_BASE__ = @json(asset('brand_2'));
+    </script>
+    <script src="{{ $brand2('js/brand_config.js') }}"></script>
+    <script id="wpso-front-scripts-js" src="{{ $brand2('js/wpso-front-scripts.js') }}"></script>
 </head>
 
-<body
-    class="wp-singular wpsl_stores-template-default single single-wpsl_stores postid-1024050 wp-theme-fatburger wp-child-theme-fatburger-fzls  site-id-8">
+<body class="brand-location-page">
 
     <div id="page" class="site" style="opacity: 0;">
         <header id="header" class="site-header" role="banner">
@@ -93,8 +74,7 @@
                                     aria-hidden="true" focusable="false">
                                     <path d="M4 10.2H28" stroke="currentColor" stroke-width="2"
                                         stroke-linecap="round" />
-                                    <path d="M4 16H28" stroke="currentColor" stroke-width="2"
-                                        stroke-linecap="round" />
+                                    <path d="M4 16H28" stroke="currentColor" stroke-width="2" stroke-linecap="round" />
                                     <path d="M4 21.8H28" stroke="currentColor" stroke-width="2"
                                         stroke-linecap="round" />
                                 </svg>
@@ -107,13 +87,12 @@
                                 </svg>
                             </span>
                         </button>
-                        <a href="https://fazolis.com/" class="logo" aria-label="Fazoli&#039;s home">
-                            <picture>
-                                <source media="(min-width: 1024px)"
-                                    srcset="https://fazolis.com/wp-content/uploads/sites/8/2024/02/Logo.svg">
-                                <img src="https://fazolis.com/wp-content/uploads/sites/8/2024/02/Logo.svg"
-                                    alt="">
-                            </picture>
+                        <a href="{{ url('/') }}" class="logo" aria-label="{{ $siteName }}">
+                            @if (!empty($siteLogo))
+                                <img src="{{ $siteLogo }}" alt="{{ $siteName }}" loading="lazy">
+                            @else
+                                <span class="logo-text">{{ $siteName }}</span>
+                            @endif
                         </a>
                         <nav class="header-menu" aria-label="Primary">
                             <ul id="menu-primary-menu" class="">
@@ -184,7 +163,7 @@
                         </nav>
                     </div>
                     <div class="header-end">
-                        <a class="fzls-ordering-chip" href="https://fazolis.com/locations/"
+                        <a class="fzls-ordering-chip" href="#location"
                             aria-label="Select a location">
                             <span class="fzls-ordering__pin" aria-hidden="true"><svg width="16" height="16"
                                     viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg"
@@ -199,7 +178,7 @@
                             </span>
                             <span class="fzls-ordering__copy">
                                 <span class="fzls-ordering__label">Ordering From</span>
-                                <span class="fzls-ordering__place">Select a location</span>
+                                <span class="fzls-ordering__place">{{ $post->title }}</span>
                             </span>
                             <span class="fzls-ordering__chevron" aria-hidden="true"><svg width="16"
                                     height="16" viewBox="0 0 16 16" fill="none"
@@ -209,10 +188,10 @@
                                 </svg>
                             </span>
                         </a>
-                        <a class="fzls-header-order" href="https://fazolis.com/locations/">Order now</a>
+                        <a class="fzls-header-order" href="#location">Order now</a>
                     </div>
                 </div>
-                <a class="fzls-ordering-bar" href="https://fazolis.com/locations/" aria-label="Select a location">
+                <a class="fzls-ordering-bar" href="#location" aria-label="Select a location">
                     <span class="fzls-ordering__pin" aria-hidden="true"><svg width="16" height="16"
                             viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"
                             focusable="false">
@@ -225,7 +204,7 @@
                     </span>
                     <span class="fzls-ordering__copy">
                         <span class="fzls-ordering__label">Ordering From</span>
-                        <span class="fzls-ordering__place">Select a location</span>
+                        <span class="fzls-ordering__place">{{ $post->title }}</span>
                     </span>
                     <span class="fzls-ordering__pencil" aria-hidden="true"><svg preserveAspectRatio="none"
                             overflow="visible" style="display: block;" width="20" height="20"
@@ -260,12 +239,12 @@
                                         stroke="#D01240" stroke-width="3" stroke-linejoin="round" />
                                 </svg> </a>
                             <div class="top-wrapper">
-                                <a class="bt" href="https://order.fazolis.com/search" target="_blank"><span>Order
+                                <a class="bt" href="#" target="_blank"><span>Order
                                         Now</span></a>
                                 <ul id="menu-footer-menu-1" class="">
                                     <li id="menu-item-1020624"
                                         class="menu-item menu-item-type-post_type menu-item-object-page menu-item-1020624">
-                                        <a href="https://fazolis.com/menu/"><span>Menu</span><svg width="27"
+                                        <a href="#menu"><span>Menu</span><svg width="27"
                                                 height="16" viewBox="0 0 27 16" fill="none"
                                                 xmlns="http://www.w3.org/2000/svg">
                                                 <path
@@ -275,60 +254,9 @@
                                     </li>
                                     <li id="menu-item-1022186"
                                         class="menu-item menu-item-type-post_type menu-item-object-page menu-item-1022186">
-                                        <a href="https://fazolis.com/locations/"><span>Locations</span><svg
+                                        <a href="#location"><span>Locations</span><svg
                                                 width="27" height="16" viewBox="0 0 27 16" fill="none"
                                                 xmlns="http://www.w3.org/2000/svg">
-                                                <path
-                                                    d="M26.7071 8.70711C27.0976 8.31658 27.0976 7.68342 26.7071 7.2929L20.3431 0.928934C19.9526 0.53841 19.3195 0.538409 18.9289 0.928934C18.5384 1.31946 18.5384 1.95262 18.9289 2.34315L24.5858 8L18.9289 13.6569C18.5384 14.0474 18.5384 14.6805 18.9289 15.0711C19.3195 15.4616 19.9526 15.4616 20.3431 15.0711L26.7071 8.70711ZM-8.74228e-08 9L26 9L26 7L8.74228e-08 7L-8.74228e-08 9Z">
-                                                </path>
-                                            </svg></a>
-                                    </li>
-                                    <li id="menu-item-1021739"
-                                        class="menu-item menu-item-type-custom menu-item-object-custom menu-item-1021739">
-                                        <a target="_blank" href="https://cater.fazolis.com/search"><span>Order
-                                                Catering</span><svg width="27" height="16" viewBox="0 0 27 16"
-                                                fill="none" xmlns="http://www.w3.org/2000/svg">
-                                                <path
-                                                    d="M26.7071 8.70711C27.0976 8.31658 27.0976 7.68342 26.7071 7.2929L20.3431 0.928934C19.9526 0.53841 19.3195 0.538409 18.9289 0.928934C18.5384 1.31946 18.5384 1.95262 18.9289 2.34315L24.5858 8L18.9289 13.6569C18.5384 14.0474 18.5384 14.6805 18.9289 15.0711C19.3195 15.4616 19.9526 15.4616 20.3431 15.0711L26.7071 8.70711ZM-8.74228e-08 9L26 9L26 7L8.74228e-08 7L-8.74228e-08 9Z">
-                                                </path>
-                                            </svg></a>
-                                    </li>
-                                    <li id="menu-item-1020626"
-                                        class="menu-item menu-item-type-custom menu-item-object-custom menu-item-1020626">
-                                        <a target="_blank"
-                                            href="https://www.fatbrands.com/brand/fazolis/"><span>Franchise</span><svg
-                                                width="27" height="16" viewBox="0 0 27 16" fill="none"
-                                                xmlns="http://www.w3.org/2000/svg">
-                                                <path
-                                                    d="M26.7071 8.70711C27.0976 8.31658 27.0976 7.68342 26.7071 7.2929L20.3431 0.928934C19.9526 0.53841 19.3195 0.538409 18.9289 0.928934C18.5384 1.31946 18.5384 1.95262 18.9289 2.34315L24.5858 8L18.9289 13.6569C18.5384 14.0474 18.5384 14.6805 18.9289 15.0711C19.3195 15.4616 19.9526 15.4616 20.3431 15.0711L26.7071 8.70711ZM-8.74228e-08 9L26 9L26 7L8.74228e-08 7L-8.74228e-08 9Z">
-                                                </path>
-                                            </svg></a>
-                                    </li>
-                                    <li id="menu-item-1021121"
-                                        class="hide-in-footer menu-item menu-item-type-post_type menu-item-object-page menu-item-1021121">
-                                        <a href="https://fazolis.com/gift-cards/"><span>Gift Cards</span><svg
-                                                width="27" height="16" viewBox="0 0 27 16" fill="none"
-                                                xmlns="http://www.w3.org/2000/svg">
-                                                <path
-                                                    d="M26.7071 8.70711C27.0976 8.31658 27.0976 7.68342 26.7071 7.2929L20.3431 0.928934C19.9526 0.53841 19.3195 0.538409 18.9289 0.928934C18.5384 1.31946 18.5384 1.95262 18.9289 2.34315L24.5858 8L18.9289 13.6569C18.5384 14.0474 18.5384 14.6805 18.9289 15.0711C19.3195 15.4616 19.9526 15.4616 20.3431 15.0711L26.7071 8.70711ZM-8.74228e-08 9L26 9L26 7L8.74228e-08 7L-8.74228e-08 9Z">
-                                                </path>
-                                            </svg></a>
-                                    </li>
-                                    <li id="menu-item-1022259"
-                                        class="menu-item menu-item-type-post_type menu-item-object-page menu-item-1022259">
-                                        <a href="https://fazolis.com/rewards/"><span>Rewards</span><svg width="27"
-                                                height="16" viewBox="0 0 27 16" fill="none"
-                                                xmlns="http://www.w3.org/2000/svg">
-                                                <path
-                                                    d="M26.7071 8.70711C27.0976 8.31658 27.0976 7.68342 26.7071 7.2929L20.3431 0.928934C19.9526 0.53841 19.3195 0.538409 18.9289 0.928934C18.5384 1.31946 18.5384 1.95262 18.9289 2.34315L24.5858 8L18.9289 13.6569C18.5384 14.0474 18.5384 14.6805 18.9289 15.0711C19.3195 15.4616 19.9526 15.4616 20.3431 15.0711L26.7071 8.70711ZM-8.74228e-08 9L26 9L26 7L8.74228e-08 7L-8.74228e-08 9Z">
-                                                </path>
-                                            </svg></a>
-                                    </li>
-                                    <li id="menu-item-1020627"
-                                        class="order-online-btn menu-item menu-item-type-custom menu-item-object-custom menu-item-1020627">
-                                        <a target="_blank" href="https://order.fazolis.com/search"><span>Order
-                                                Now</span><svg width="27" height="16" viewBox="0 0 27 16"
-                                                fill="none" xmlns="http://www.w3.org/2000/svg">
                                                 <path
                                                     d="M26.7071 8.70711C27.0976 8.31658 27.0976 7.68342 26.7071 7.2929L20.3431 0.928934C19.9526 0.53841 19.3195 0.538409 18.9289 0.928934C18.5384 1.31946 18.5384 1.95262 18.9289 2.34315L24.5858 8L18.9289 13.6569C18.5384 14.0474 18.5384 14.6805 18.9289 15.0711C19.3195 15.4616 19.9526 15.4616 20.3431 15.0711L26.7071 8.70711ZM-8.74228e-08 9L26 9L26 7L8.74228e-08 7L-8.74228e-08 9Z">
                                                 </path>
@@ -337,66 +265,40 @@
                                 </ul>
                             </div>
                             <div class="middle-wrapper">
-                                <h3>Our Company</h3>
-                                <ul id="menu-our-company" class="">
-                                    <li id="menu-item-1020628"
-                                        class="menu-item menu-item-type-post_type menu-item-object-page menu-item-1020628">
-                                        <a href="https://fazolis.com/our-story/">Our Story</a>
-                                    </li>
-                                    <li id="menu-item-1020633"
-                                        class="menu-item menu-item-type-custom menu-item-object-custom menu-item-1020633">
-                                        <a target="_blank"
-                                            href="https://www.fatbrands.com/brand/fazolis/">Franchising</a>
-                                    </li>
-                                    <li id="menu-item-1022183"
-                                        class="menu-item menu-item-type-post_type menu-item-object-page menu-item-1022183">
-                                        <a href="https://fazolis.com/location-directory/">Location Directory</a>
-                                    </li>
-                                    <li id="menu-item-1022503"
-                                        class="menu-item menu-item-type-custom menu-item-object-custom menu-item-1022503">
-                                        <a target="_blank" href="https://fundraising.fazolis.com/">Fundraising</a>
-                                    </li>
+                                <h3>On this page</h3>
+                                <ul id="menu-side-explore" class="">
+                                    @if (!empty($post->content))
+                                        <li><a href="#overview">Overview</a></li>
+                                    @endif
+                                    @if ($aboutGroups->count())
+                                        <li><a href="#about">About</a></li>
+                                    @endif
+                                    @if ($photos->count())
+                                        <li><a href="#photos">Photos</a></li>
+                                    @endif
+                                    @if ($menus->count() || !empty($products))
+                                        <li><a href="#menu">Menu</a></li>
+                                    @endif
+                                    @if (!empty($comments) && collect($comments)->count())
+                                        <li><a href="#reviews">Reviews</a></li>
+                                    @endif
+                                    <li><a href="#location">Location</a></li>
                                 </ul>
-                                <h3>Food</h3>
-                                <ul id="menu-food" class="">
-                                    <li id="menu-item-1021676"
-                                        class="menu-item menu-item-type-post_type menu-item-object-page menu-item-1021676">
-                                        <a href="https://fazolis.com/nutrition/">Nutrition &amp; Allergens</a>
-                                    </li>
-                                </ul>
-                                <h3>Get in Touch</h3>
-                                <ul id="menu-get-in-touch" class="">
-                                    <li id="menu-item-1020874"
-                                        class="menu-item menu-item-type-post_type menu-item-object-page menu-item-1020874">
-                                        <a href="https://fazolis.com/careers/">Join Our Team</a>
-                                    </li>
-                                    <li id="menu-item-1020645"
-                                        class="menu-item menu-item-type-post_type menu-item-object-page menu-item-1020645">
-                                        <a href="https://fazolis.com/contact-us/">Contact Us</a>
-                                    </li>
-                                </ul>
-
-                                <img class="side-menu-burger-1"
-                                    src="https://fazolis.com/wp-content/uploads/sites/8/2024/03/Ellipse-1.png"
-                                    alt="">
-                                <img class="side-menu-burger-2"
-                                    src="https://fazolis.com/wp-content/uploads/sites/8/2024/03/Pasta-Illustration.png"
-                                    alt="">
                             </div>
                             <div class="bottom-wrapper">
-                                <a class="bt" href="https://order.fazolis.com/search" target="_self">Order
+                                <a class="bt" href="#" target="_self">Order
                                     Now</a>
                                 <div class="footer-socials">
                                     <ul>
-                                        <li><a href="https://www.instagram.com/fazolisitalian/" target="_blank"><i
+                                        <li><a href="#" target="_blank" rel="noopener noreferrer"><i
                                                     class="fa-classic fa-brands fa-instagram"
                                                     aria-hidden="true"></i><span class="screen-reader-text">Visit us
                                                     on Instagram</span></a>
-                                        <li><a href="https://www.facebook.com/Fazolis" target="_blank"><i
+                                        <li><a href="#" target="_blank" rel="noopener noreferrer"><i
                                                     class="fa-classic fa-brands fa-facebook-f"
                                                     aria-hidden="true"></i><span class="screen-reader-text">Visit us
                                                     on Facebook</span></a>
-                                        <li><a href="https://www.tiktok.com/@fazolisitalian" target="_blank"><i
+                                        <li><a href="#" target="_blank" rel="noopener noreferrer"><i
                                                     class="fa-classic fa-brands fa-tiktok"
                                                     aria-hidden="true"></i><span class="screen-reader-text">Visit us
                                                     on Tiktok</span></a>
@@ -410,7 +312,7 @@
             </div>
         </header>
 
-        <div id="fzls-confirm" class="fzls-confirm" hidden data-locations-url="https://fazolis.com/locations/">
+        <div id="fzls-confirm" class="fzls-confirm" hidden data-locations-url="#location">
             <div class="fzls-confirm__backdrop" data-fzls-confirm-dismiss></div>
             <div class="fzls-confirm__dialog" role="dialog" aria-modal="true" aria-labelledby="fzls-confirm-title"
                 aria-describedby="fzls-confirm-support">
@@ -486,31 +388,8 @@
                 <section class="page-section location-info">
                     <div class="section-inner">
                         <div class="container-medium">
-                            {{-- <div class="breadcrumbs">
-                                <nav class="breadcrumbs-nav" aria-label="Breadcrumb">
-                                    <ol class="breadcrumbs-items">
-                                        <li class="item">
-                                            <a class="" href="https://fazolis.com/locations-directory">
-                                                <span class="breadcrumbs-label">All Fazoli's Restaurants</span>
-                                            </a>
-                                        </li>
-                                        <li class="item" aria-current="page">
-                                            <span class="breadcrumbs-separator mx-2 text-sm">/</span>
-                                            <a class="" href="https://fazolis.com/locations-directory?state=CA">
-                                                <span class="breadcrumbs-label">CA</span>
-                                            </a>
-                                        </li>
-                                        <li class="item" aria-current="page">
-                                            <span class="breadcrumbs-separator mx-2 text-sm">/</span>
-                                            <span class="tracking-wider font-normal">
-                                                <span class="breadcrumbs-label">Norco</span>
-                                            </span>
-                                        </li>
-                                    </ol>
-                                </nav>
-                            </div> --}}
+                            
                             <div class="row">
-
                                 <div class="col-md-6 col-lg-4">
                                     <div class="contact-info">
                                         <div class="intro-heading">
@@ -530,16 +409,19 @@
                                             </p>
                                             @if (!empty($post->phone))
                                                 <p class="phone">
-                                                <svg xmlns="http://www.w3.org/2000/svg" height="24" width="24"
-                                                    viewBox="0 0 512 512"><!--!Font Awesome Free 6.5.2 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free Copyright 2024 Fonticons, Inc.-->
-                                                    <path fill="#e72e26"
-                                                        d="M164.9 24.6c-7.7-18.6-28-28.5-47.4-23.2l-88 24C12.1 30.2 0 46 0 64C0 311.4 200.6 512 448 512c18 0 33.8-12.1 38.6-29.5l24-88c5.3-19.4-4.6-39.7-23.2-47.4l-96-40c-16.3-6.8-35.2-2.1-46.3 11.6L304.7 368C234.3 334.7 177.3 277.7 144 207.3L193.3 167c13.7-11.2 18.4-30 11.6-46.3l-40-96z" />
-                                                </svg>
-                                                    <a href="tel:{{ preg_replace('/[^0-9+]/', '', $post->phone) }}">{{ $post->phone }}</a>
+                                                    <svg xmlns="http://www.w3.org/2000/svg" height="24"
+                                                        width="24"
+                                                        viewBox="0 0 512 512"><!--!Font Awesome Free 6.5.2 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free Copyright 2024 Fonticons, Inc.-->
+                                                        <path fill="#e72e26"
+                                                            d="M164.9 24.6c-7.7-18.6-28-28.5-47.4-23.2l-88 24C12.1 30.2 0 46 0 64C0 311.4 200.6 512 448 512c18 0 33.8-12.1 38.6-29.5l24-88c5.3-19.4-4.6-39.7-23.2-47.4l-96-40c-16.3-6.8-35.2-2.1-46.3 11.6L304.7 368C234.3 334.7 177.3 277.7 144 207.3L193.3 167c13.7-11.2 18.4-30 11.6-46.3l-40-96z" />
+                                                    </svg>
+                                                    <a
+                                                        href="tel:{{ preg_replace('/[^0-9+]/', '', $post->phone) }}">{{ $post->phone }}</a>
                                                 </p>
                                             @endif
                                             <div class="cta-link">
-                                                <a href="{{ $postMapLink }}" target="_blank" rel="noopener">Get Directions</a>
+                                                <a href="{{ $postMapLink }}" target="_blank" rel="noopener">Get
+                                                    Directions</a>
                                             </div>
                                         </div>
                                     </div>
@@ -559,7 +441,8 @@
                                                     @endphp
                                                     <li class="day-info{{ $isToday ? ' today' : '' }}">
                                                         <span class="weekday">{{ strtolower($day) }}</span>
-                                                        <span class="hour">{{ trim(strip_tags($schedule['hours'] ?? '')) }}</span>
+                                                        <span
+                                                            class="hour">{{ trim(strip_tags($schedule['hours'] ?? '')) }}</span>
                                                     </li>
                                                 @endforeach
                                             </ul>
@@ -583,471 +466,454 @@
                     </div>
                 </section>
 
-                <section id="" class="page-section section-image_content wow animated">
-
-                    <div class="section-inner">
-
-                        <div class="container">
-                            <div class="section-row image-position-left image-size-default">
-                                <div class="column-image">
-                                    <div class="column-image-inner default">
-                                        <img class="image-cover"
-                                            src="https://fazolis.com/wp-content/uploads/sites/8/2026/01/256FZC-WEBSITE_LOCAL_500X500.webp"
-                                            alt="">
-                                        <div class="box-shadow"></div>
-                                    </div>
-                                </div>
-                                <div class="column-content">
-
-                                    <div class="column-title-wrapper">
-                                        <h2 class="column-title">
-                                            <span class="span-title">About Fazoli's</span>
-                                            <span class="title-graphic">
-                                                <span class="title-graphic-helper"></span>
-                                                <span class="title-graphic-inner"></span>
-                                            </span>
-                                        </h2>
-                                    </div>
-                                    <div class="description">
-                                        <p>Welcome to Fazoli&#8217;s Fast, Fresh, Italian restaurant in Norco, CA. At
-                                            Fazoliâ€™s, weâ€™re inviting you to â€œBreak Breadsticks with Usâ€ as you enjoy our
-                                            fast, fresh Italian dishes, handcrafted just for you. Weâ€™re more than just a
-                                            pasta restaurant; weâ€™re your go-to spot for an Italian culinary experience.
-                                            Our passion for hearty, value-packed dishes will leave you wanting seconds
-                                            and craving our Signature, Unlimited Garlic Breadsticks.</p>
+                @if (!empty($post->content))
+                    <section id="overview" class="page-section section-image_content wow animated">
+                        <div class="section-inner">
+                            <div class="container">
+                                <div class="section-row image-position-left image-size-default">
+                                    @if (!empty($post->thumbnail))
+                                        <div class="column-image">
+                                            <div class="column-image-inner default">
+                                                <img class="image-cover"
+                                                    src="{{ getImageThumb($post->thumbnail) }}"
+                                                    alt="{{ $post->title }}" loading="lazy">
+                                                <div class="box-shadow"></div>
+                                            </div>
+                                        </div>
+                                    @endif
+                                    <div class="column-content">
+                                        <div class="column-title-wrapper">
+                                            <h2 class="column-title">
+                                                <span class="span-title">About {{ $post->title }}</span>
+                                                <span class="title-graphic">
+                                                    <span class="title-graphic-helper"></span>
+                                                    <span class="title-graphic-inner"></span>
+                                                </span>
+                                            </h2>
+                                        </div>
+                                        <div class="description">
+                                            {!! $post->content !!}
+                                        </div>
                                     </div>
                                 </div>
                             </div>
                         </div>
-                    </div>
-                </section>
+                    </section>
+                @endif
+                @if (!empty($aboutGroups) && $aboutGroups->count())
+                    <section id="about" class="page-section section-amenities_list wow animated">
+                        <div class="section-inner background-graphics both wow animated">
+                            <div class="container-medium">
+                                <div class="listing-wrapper">
+                                    <div class="intro-heading align-heading-icon-middle wow animated">
 
-                <section id="" class="page-section section-amenities_list wow animated">
-                    <div class="section-inner background-graphics both wow animated">
+                                        <div class="heading-content">
+                                            <div class="heading-icon-group">
+                                                <div class="heading-icon heading-icon-left icon-color-red">
+                                                </div>
+                                            </div>
+                                            <div class="heading-titles title-graphic-">
+                                                <h2 class="intro-title ">RESTAURANT AMENITIES</h2>
+                                            </div>
+                                            <div class="heading-icon-group">
+                                                <div class="heading-icon heading-icon-right icon-color-red">
+                                                </div>
+                                            </div>
+                                        </div>
 
-                        <div class="container-medium">
-                            <div class="listing-wrapper">
+
+                                    </div>
+
+                                    <ul class="content-list">
+                                        @foreach ($aboutGroups as $aboutGroup)
+                                            <li class="list-item">
+                                                <svg width="16" height="16" viewBox="0 0 16 16"
+                                                    fill="none" xmlns="http://www.w3.org/2000/svg">
+                                                    <g id="iconamoon:check-bold">
+                                                        <rect width="16" height="16" rx="8"
+                                                            fill="#E72E26" />
+                                                        <path id="Vector" d="M12 6.05835L7.33333 11.0583L5 8.55835"
+                                                            stroke="#F8EEDF" stroke-linecap="round"
+                                                            stroke-linejoin="round" />
+                                                    </g>
+                                                </svg>
+                                                {{ $aboutGroup->title }}
+                                            </li>
+                                        @endforeach
+                                    </ul>
+                                </div>
+                            </div>
+                        </div>
+                    </section>
+                @endif
+                @php
+                    $productList = collect($products ?? []);
+                @endphp
+                @if ($menus->count() || $productList->count())
+                    <section id="menu" class="page-section section-amenities_list wow animated">
+                        <div class="section-inner background-graphics both wow animated">
+                            <div class="container-medium">
+                                <div class="listing-wrapper">
+                                    <div class="intro-heading align-heading-icon-middle wow animated">
+                                        <div class="heading-content">
+                                            <div class="heading-icon-group">
+                                                <div class="heading-icon heading-icon-left icon-color-red"></div>
+                                            </div>
+                                            <div class="heading-titles title-graphic-">
+                                                <h2 class="intro-title">Menu</h2>
+                                            </div>
+                                            <div class="heading-icon-group">
+                                                <div class="heading-icon heading-icon-right icon-color-red"></div>
+                                            </div>
+                                        </div>
+                                    </div>
+
+                                    @if ($menus->count())
+                                        <ul class="photos-grid menu-photos-grid">
+                                            @foreach ($menus->take(8) as $k => $menuItem)
+                                                @php
+                                                    $menuSrc = getImageThumb($menuItem->thumbnail);
+                                                    $menuAlt = 'Menu ' . ($k + 1) . ' – ' . $post->title;
+                                                @endphp
+                                                <li class="photos-grid__item">
+                                                    <a class="photos-grid__link" href="{{ $menuSrc }}"
+                                                        data-fancybox="brand-menu"
+                                                        data-caption="{{ $menuAlt }}">
+                                                        <img src="{{ $menuSrc }}" alt="{{ $menuAlt }}"
+                                                            loading="lazy" width="400" height="400">
+                                                    </a>
+                                                </li>
+                                            @endforeach
+                                        </ul>
+                                        @foreach ($menus->slice(8) as $k => $menuItem)
+                                            @php
+                                                $menuIndex = $k + 9;
+                                                $menuSrc = getImageThumb($menuItem->thumbnail);
+                                                $menuAlt = 'Menu ' . $menuIndex . ' – ' . $post->title;
+                                            @endphp
+                                            <a class="photos-fancybox-extra" href="{{ $menuSrc }}"
+                                                data-fancybox="brand-menu" data-caption="{{ $menuAlt }}"
+                                                tabindex="-1" aria-hidden="true"></a>
+                                        @endforeach
+                                    @endif
+
+                                    @if ($productList->count())
+                                        <div
+                                            class="menu-price-list{{ $menus->count() ? ' menu-price-list--has-images' : '' }}">
+                                            @foreach ($productList->where('parent_id', 0) as $category)
+                                                @if (!empty($category->title))
+                                                    <div class="menu-price-cat">
+                                                        <h3 class="menu-price-cat__title">{{ $category->title }}</h3>
+                                                        @foreach ($productList->where('parent_id', $category->id) as $item)
+                                                            <div class="menu-price-item">
+                                                                <span
+                                                                    class="menu-price-item__name">{!! trim($item->title) !!}</span>
+                                                                @if (!empty($item->price))
+                                                                    <span
+                                                                        class="menu-price-item__price">{!! trim($item->price) !!}</span>
+                                                                @endif
+                                                            </div>
+                                                        @endforeach
+                                                    </div>
+                                                @endif
+                                            @endforeach
+                                        </div>
+                                    @endif
+                                </div>
+                            </div>
+                        </div>
+                    </section>
+                @endif
+
+
+                @if (!empty($photos) && $photos->count())
+                    <section id="photos" class="page-section section-amenities_list wow animated">
+                        <div class="section-inner background-graphics both wow animated">
+                            <div class="container-medium">
+                                <div class="listing-wrapper">
+                                    <div class="intro-heading align-heading-icon-middle wow animated">
+
+                                        <div class="heading-content">
+                                            <div class="heading-icon-group">
+                                                <div class="heading-icon heading-icon-left icon-color-red">
+                                                </div>
+                                            </div>
+                                            <div class="heading-titles title-graphic-">
+                                                <h2 class="intro-title ">Photos</h2>
+                                            </div>
+                                            <div class="heading-icon-group">
+                                                <div class="heading-icon heading-icon-right icon-color-red">
+                                                </div>
+                                            </div>
+                                        </div>
+
+
+                                    </div>
+
+                                    <ul class="photos-grid">
+                                        @foreach ($photos->take(8) as $k => $photo)
+                                            @php
+                                                $photoSrc = getImageThumb($photo->thumbnail);
+                                                $photoAlt = 'Photo ' . ($k + 1) . ' – ' . $post->title;
+                                            @endphp
+                                            <li class="photos-grid__item">
+                                                <a class="photos-grid__link" href="{{ $photoSrc }}"
+                                                    data-fancybox="brand-photos" data-caption="{{ $photoAlt }}">
+                                                    <img src="{{ $photoSrc }}" alt="{{ $photoAlt }}"
+                                                        loading="lazy" width="400" height="400">
+                                                </a>
+                                            </li>
+                                        @endforeach
+                                    </ul>
+                                    @foreach ($photos->slice(8) as $k => $photo)
+                                        @php
+                                            $photoIndex = $k + 9;
+                                            $photoSrc = getImageThumb($photo->thumbnail);
+                                            $photoAlt = 'Photo ' . $photoIndex . ' – ' . $post->title;
+                                        @endphp
+                                        <a class="photos-fancybox-extra" href="{{ $photoSrc }}"
+                                            data-fancybox="brand-photos" data-caption="{{ $photoAlt }}"
+                                            tabindex="-1" aria-hidden="true"></a>
+                                    @endforeach
+                                </div>
+                            </div>
+                        </div>
+                    </section>
+                @endif
+
+                @if (!empty($comments) && collect($comments)->count())
+                    <section id="reviews" class="page-section section-gallery wow animated">
+                        <div class="section-inner wow animated">
+                            <div class="container-medium">
                                 <div class="intro-heading align-heading-icon-middle wow animated">
-
                                     <div class="heading-content">
                                         <div class="heading-icon-group">
-                                            <div class="heading-icon heading-icon-left icon-color-red">
-                                            </div>
+                                            <div class="heading-icon heading-icon-left icon-color-red"></div>
                                         </div>
                                         <div class="heading-titles title-graphic-">
-                                            <h2 class="intro-title ">RESTAURANT AMENITIES</h2>
+                                            <h2 class="intro-title ">Reviews</h2>
                                         </div>
                                         <div class="heading-icon-group">
-                                            <div class="heading-icon heading-icon-right icon-color-red">
-                                            </div>
-                                        </div>
-                                    </div>
-
-
-                                </div>
-
-                                <ul class="content-list">
-                                    <li class="list-item">
-                                        <svg width="16" height="16" viewBox="0 0 16 16" fill="none"
-                                            xmlns="http://www.w3.org/2000/svg">
-                                            <g id="iconamoon:check-bold">
-                                                <rect width="16" height="16" rx="8" fill="#E72E26" />
-                                                <path id="Vector" d="M12 6.05835L7.33333 11.0583L5 8.55835"
-                                                    stroke="#F8EEDF" stroke-linecap="round"
-                                                    stroke-linejoin="round" />
-                                            </g>
-                                        </svg>
-                                        Catering
-                                    </li>
-                                    <li class="list-item">
-                                        <svg width="16" height="16" viewBox="0 0 16 16" fill="none"
-                                            xmlns="http://www.w3.org/2000/svg">
-                                            <g id="iconamoon:check-bold">
-                                                <rect width="16" height="16" rx="8" fill="#E72E26" />
-                                                <path id="Vector" d="M12 6.05835L7.33333 11.0583L5 8.55835"
-                                                    stroke="#F8EEDF" stroke-linecap="round"
-                                                    stroke-linejoin="round" />
-                                            </g>
-                                        </svg>
-                                        Drive-thru
-                                    </li>
-                                    <li class="list-item">
-                                        <svg width="16" height="16" viewBox="0 0 16 16" fill="none"
-                                            xmlns="http://www.w3.org/2000/svg">
-                                            <g id="iconamoon:check-bold">
-                                                <rect width="16" height="16" rx="8" fill="#E72E26" />
-                                                <path id="Vector" d="M12 6.05835L7.33333 11.0583L5 8.55835"
-                                                    stroke="#F8EEDF" stroke-linecap="round"
-                                                    stroke-linejoin="round" />
-                                            </g>
-                                        </svg>
-                                        Take-out
-                                    </li>
-                                    <li class="list-item">
-                                        <svg width="16" height="16" viewBox="0 0 16 16" fill="none"
-                                            xmlns="http://www.w3.org/2000/svg">
-                                            <g id="iconamoon:check-bold">
-                                                <rect width="16" height="16" rx="8" fill="#E72E26" />
-                                                <path id="Vector" d="M12 6.05835L7.33333 11.0583L5 8.55835"
-                                                    stroke="#F8EEDF" stroke-linecap="round"
-                                                    stroke-linejoin="round" />
-                                            </g>
-                                        </svg>
-                                        Gift Cards
-                                    </li>
-                                    <li class="list-item">
-                                        <svg width="16" height="16" viewBox="0 0 16 16" fill="none"
-                                            xmlns="http://www.w3.org/2000/svg">
-                                            <g id="iconamoon:check-bold">
-                                                <rect width="16" height="16" rx="8" fill="#E72E26" />
-                                                <path id="Vector" d="M12 6.05835L7.33333 11.0583L5 8.55835"
-                                                    stroke="#F8EEDF" stroke-linecap="round"
-                                                    stroke-linejoin="round" />
-                                            </g>
-                                        </svg>
-                                        Email Discount Club
-                                    </li>
-                                    <li class="list-item">
-                                        <svg width="16" height="16" viewBox="0 0 16 16" fill="none"
-                                            xmlns="http://www.w3.org/2000/svg">
-                                            <g id="iconamoon:check-bold">
-                                                <rect width="16" height="16" rx="8" fill="#E72E26" />
-                                                <path id="Vector" d="M12 6.05835L7.33333 11.0583L5 8.55835"
-                                                    stroke="#F8EEDF" stroke-linecap="round"
-                                                    stroke-linejoin="round" />
-                                            </g>
-                                        </svg>
-                                        Vegetarian Options
-                                    </li>
-                                    <li class="list-item">
-                                        <svg width="16" height="16" viewBox="0 0 16 16" fill="none"
-                                            xmlns="http://www.w3.org/2000/svg">
-                                            <g id="iconamoon:check-bold">
-                                                <rect width="16" height="16" rx="8" fill="#E72E26" />
-                                                <path id="Vector" d="M12 6.05835L7.33333 11.0583L5 8.55835"
-                                                    stroke="#F8EEDF" stroke-linecap="round"
-                                                    stroke-linejoin="round" />
-                                            </g>
-                                        </svg>
-                                        Employment Opportunities
-                                    </li>
-                                    <li class="list-item">
-                                        <svg width="16" height="16" viewBox="0 0 16 16" fill="none"
-                                            xmlns="http://www.w3.org/2000/svg">
-                                            <g id="iconamoon:check-bold">
-                                                <rect width="16" height="16" rx="8" fill="#E72E26" />
-                                                <path id="Vector" d="M12 6.05835L7.33333 11.0583L5 8.55835"
-                                                    stroke="#F8EEDF" stroke-linecap="round"
-                                                    stroke-linejoin="round" />
-                                            </g>
-                                        </svg>
-                                        Kid's Night
-                                    </li>
-                                    <li class="list-item">
-                                        <svg width="16" height="16" viewBox="0 0 16 16" fill="none"
-                                            xmlns="http://www.w3.org/2000/svg">
-                                            <g id="iconamoon:check-bold">
-                                                <rect width="16" height="16" rx="8" fill="#E72E26" />
-                                                <path id="Vector" d="M12 6.05835L7.33333 11.0583L5 8.55835"
-                                                    stroke="#F8EEDF" stroke-linecap="round"
-                                                    stroke-linejoin="round" />
-                                            </g>
-                                        </svg>
-                                        Kid's Menu
-                                    </li>
-                                    <li class="list-item">
-                                        <svg width="16" height="16" viewBox="0 0 16 16" fill="none"
-                                            xmlns="http://www.w3.org/2000/svg">
-                                            <g id="iconamoon:check-bold">
-                                                <rect width="16" height="16" rx="8" fill="#E72E26" />
-                                                <path id="Vector" d="M12 6.05835L7.33333 11.0583L5 8.55835"
-                                                    stroke="#F8EEDF" stroke-linecap="round"
-                                                    stroke-linejoin="round" />
-                                            </g>
-                                        </svg>
-                                        Lunch Special
-                                    </li>
-                                    <li class="list-item">
-                                        <svg width="16" height="16" viewBox="0 0 16 16" fill="none"
-                                            xmlns="http://www.w3.org/2000/svg">
-                                            <g id="iconamoon:check-bold">
-                                                <rect width="16" height="16" rx="8" fill="#E72E26" />
-                                                <path id="Vector" d="M12 6.05835L7.33333 11.0583L5 8.55835"
-                                                    stroke="#F8EEDF" stroke-linecap="round"
-                                                    stroke-linejoin="round" />
-                                            </g>
-                                        </svg>
-                                        Handicap Accessible
-                                    </li>
-                                </ul>
-                            </div>
-                        </div>
-                    </div>
-                </section>
-
-                <section id="" class="page-section section-gallery wow animated">
-
-                    <div class="section-inner wow animated">
-                        <div class="container-medium">
-                            <div class="intro-heading align-heading-icon-middle wow animated">
-
-                                <div class="heading-content">
-                                    <div class="heading-icon-group">
-                                        <div class="heading-icon heading-icon-left icon-color-red">
-                                        </div>
-                                    </div>
-                                    <div class="heading-titles title-graphic-">
-                                        <h2 class="intro-title ">Our Feed</h2>
-                                    </div>
-                                    <div class="heading-icon-group">
-                                        <div class="heading-icon heading-icon-right icon-color-red">
+                                            <div class="heading-icon heading-icon-right icon-color-red"></div>
                                         </div>
                                     </div>
                                 </div>
-                            </div>
-
-                            <div class="embeded-gallery">
-                                <div class="embedsocial-hashtag" data-ref="1ba89b6723ea00a5bf03cc08e6e189a1751785ba">
-                                </div>
-
-                            </div>
-
-                            <div class="footer-socials">
-                                <div class="socials">
-                                    <ul>
-                                        <li><a href="https://www.instagram.com/fazolisitalian/" target="_blank"><i
-                                                    class="fa-classic fa-brands fa-instagram"
-                                                    aria-hidden="true"></i><span class="screen-reader-text">Visit us
-                                                    on Instagram</span></a>
-                                        <li><a href="https://www.facebook.com/Fazolis" target="_blank"><i
-                                                    class="fa-classic fa-brands fa-facebook-f"
-                                                    aria-hidden="true"></i><span class="screen-reader-text">Visit us
-                                                    on Facebook</span></a>
-                                        <li><a href="https://www.tiktok.com/@fazolisitalian" target="_blank"><i
-                                                    class="fa-classic fa-brands fa-tiktok"
-                                                    aria-hidden="true"></i><span class="screen-reader-text">Visit us
-                                                    on Tiktok</span></a>
-                                        </li>
+                                <div class="reviews-socials">
+                                    <ul class="reviews-comments-slider">
+                                        @foreach ($comments as $review)
+                                            @php
+                                                $reviewRating = (int) ($review->like ?? 0);
+                                                if ($reviewRating < 1 || $reviewRating > 5) {
+                                                    $reviewRating = 0;
+                                                }
+                                                $reviewName = trim($review->fullname ?? '');
+                                                $reviewInitial =
+                                                    $reviewName !== ''
+                                                        ? mb_strtoupper(mb_substr($reviewName, 0, 1))
+                                                        : '?';
+                                                $avatarVariant = abs(crc32($reviewName)) % 5;
+                                            @endphp
+                                            <li class="review-slide">
+                                                <article class="review-card">
+                                                    <header class="review-card__header">
+                                                        <div class="review-card__avatar review-card__avatar--{{ $avatarVariant }}"
+                                                            aria-hidden="true">{{ $reviewInitial }}</div>
+                                                        <div class="review-card__meta"><span
+                                                                class="review-card__name">{{ $reviewName }}</span>
+                                                            @if (!empty($review->created_at))
+                                                                <time class="review-card__date"
+                                                                    datetime="{{ $review->created_at }}">{{ format_date($review->created_at, 'M d, Y') }}</time>
+                                                            @endif
+                                                        </div>
+                                                    </header>
+                                                    <div class="review-card__body">
+                                                        @if ($reviewRating > 0)
+                                                            <div class="review-card__stars"
+                                                                aria-label="{{ $reviewRating }} out of 5 stars">
+                                                                @for ($s = 1; $s <= 5; $s++)
+                                                                    <i class="fa-classic fa-solid fa-star{{ $s <= $reviewRating ? '' : ' inactive' }}"
+                                                                        aria-hidden="true"></i>
+                                                                @endfor
+                                                            </div>
+                                                        @endif
+                                                        @if (!empty($review->content))
+                                                            <div class="review-card__content">
+                                                                {!! strip_tags($review->content, '<p><br><strong><em>') !!} </div>
+                                                        @endif
+                                                    </div>
+                                                </article>
+                                            </li>
+                                        @endforeach
                                     </ul>
                                 </div>
                             </div>
                         </div>
-                    </div>
-                </section>
-
-
-            </div><!-- #content -->
-        </div><!-- .site-content-contain -->
-        <footer id="footer" class="site-footer" role="contentinfo">
-
-            <div class="container-medium">
-                <div class="footer-wrapper">
-                    <div class="footer-logo">
-                        <a href="https://fazolis.com" class="footer-logo" role="navigation" aria-label="Homepage">
-                            <img src="https://fazolis.com/wp-content/uploads/sites/8/2024/02/Logo.svg" alt="">
-                        </a>
-                    </div>
-                    <div class="footer-menu">
-                        <div class="menu-list-wrapper">
-                            <div class="menu-column">
-                                <ul id="menu-footer-menu-2" class="">
-                                    <li
-                                        class="menu-item menu-item-type-post_type menu-item-object-page menu-item-1020624">
-                                        <a href="https://fazolis.com/menu/">Menu</a>
-                                    </li>
-                                    <li
-                                        class="menu-item menu-item-type-post_type menu-item-object-page menu-item-1022186">
-                                        <a href="https://fazolis.com/locations/">Locations</a>
-                                    </li>
-                                    <li
-                                        class="menu-item menu-item-type-custom menu-item-object-custom menu-item-1021739">
-                                        <a target="_blank" href="https://cater.fazolis.com/search">Order Catering</a>
-                                    </li>
-                                    <li
-                                        class="menu-item menu-item-type-custom menu-item-object-custom menu-item-1020626">
-                                        <a target="_blank"
-                                            href="https://www.fatbrands.com/brand/fazolis/">Franchise</a>
-                                    </li>
-                                    <li
-                                        class="hide-in-footer menu-item menu-item-type-post_type menu-item-object-page menu-item-1021121">
-                                        <a href="https://fazolis.com/gift-cards/">Gift Cards</a>
-                                    </li>
-                                    <li
-                                        class="menu-item menu-item-type-post_type menu-item-object-page menu-item-1022259">
-                                        <a href="https://fazolis.com/rewards/">Rewards</a>
-                                    </li>
-                                    <li
-                                        class="order-online-btn menu-item menu-item-type-custom menu-item-object-custom menu-item-1020627">
-                                        <a target="_blank" href="https://order.fazolis.com/search">Order Now</a>
-                                    </li>
-                                </ul>
-                            </div>
-                            <div class="menu-column">
-                                <h3>Our Company</h3>
-                                <ul id="menu-our-company-1" class="">
-                                    <li
-                                        class="menu-item menu-item-type-post_type menu-item-object-page menu-item-1020628">
-                                        <a href="https://fazolis.com/our-story/">Our Story</a>
-                                    </li>
-                                    <li
-                                        class="menu-item menu-item-type-custom menu-item-object-custom menu-item-1020633">
-                                        <a target="_blank"
-                                            href="https://www.fatbrands.com/brand/fazolis/">Franchising</a>
-                                    </li>
-                                    <li
-                                        class="menu-item menu-item-type-post_type menu-item-object-page menu-item-1022183">
-                                        <a href="https://fazolis.com/location-directory/">Location Directory</a>
-                                    </li>
-                                    <li
-                                        class="menu-item menu-item-type-custom menu-item-object-custom menu-item-1022503">
-                                        <a target="_blank" href="https://fundraising.fazolis.com/">Fundraising</a>
-                                    </li>
-                                </ul>
-                            </div>
-                            <div class="menu-column">
-                                <h3>Food</h3>
-                                <ul id="menu-food-1" class="">
-                                    <li
-                                        class="menu-item menu-item-type-post_type menu-item-object-page menu-item-1021676">
-                                        <a href="https://fazolis.com/nutrition/">Nutrition &amp; Allergens</a>
-                                    </li>
-                                </ul>
-                            </div>
-                            <div class="menu-column">
-                                <h3>Get in Touch</h3>
-                                <ul id="menu-get-in-touch-1" class="">
-                                    <li
-                                        class="menu-item menu-item-type-post_type menu-item-object-page menu-item-1020874">
-                                        <a href="https://fazolis.com/careers/">Join Our Team</a>
-                                    </li>
-                                    <li
-                                        class="menu-item menu-item-type-post_type menu-item-object-page menu-item-1020645">
-                                        <a href="https://fazolis.com/contact-us/">Contact Us</a>
-                                    </li>
-                                </ul>
-                                <div class="footer-socials desktop-socials">
-                                    <ul>
-                                        <li><a href="https://www.instagram.com/fazolisitalian/" target="_blank"><i
-                                                    class="fa-classic fa-brands fa-instagram"
-                                                    aria-hidden="true"></i><span class="screen-reader-text">Visit us
-                                                    on Instagram</span></a>
-                                        <li><a href="https://www.facebook.com/Fazolis" target="_blank"><i
-                                                    class="fa-classic fa-brands fa-facebook-f"
-                                                    aria-hidden="true"></i><span class="screen-reader-text">Visit us
-                                                    on Facebook</span></a>
-                                        <li><a href="https://www.tiktok.com/@fazolisitalian" target="_blank"><i
-                                                    class="fa-classic fa-brands fa-tiktok"
-                                                    aria-hidden="true"></i><span class="screen-reader-text">Visit us
-                                                    on Tiktok</span></a>
-                                        </li>
-                                    </ul>
-                                </div>
-                            </div>
-                            <div class="menu-column mobile-socials-column">
-                                <h3>Connect</h3>
-                                <div class="footer-socials">
-                                    <ul>
-                                        <li><a href="https://www.instagram.com/fazolisitalian/" target="_blank"><i
-                                                    class="fa-classic fa-brands fa-instagram"
-                                                    aria-hidden="true"></i><span class="screen-reader-text">Visit us
-                                                    on Instagram</span></a>
-                                        <li><a href="https://www.facebook.com/Fazolis" target="_blank"><i
-                                                    class="fa-classic fa-brands fa-facebook-f"
-                                                    aria-hidden="true"></i><span class="screen-reader-text">Visit us
-                                                    on Facebook</span></a>
-                                        <li><a href="https://www.tiktok.com/@fazolisitalian" target="_blank"><i
-                                                    class="fa-classic fa-brands fa-tiktok"
-                                                    aria-hidden="true"></i><span class="screen-reader-text">Visit us
-                                                    on Tiktok</span></a>
-                                        </li>
-                                    </ul>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-            </div>
-            <div class="footer-links">
+                    </section>
+                @endif
+            </div> 
+        </div> 
+            <footer id="footer" class="site-footer" role="contentinfo">
                 <div class="container-medium">
-                    <ul id="menu-footer-links" class="">
-                        <li id="menu-item-1020650"
-                            class="menu-item menu-item-type-post_type menu-item-object-page menu-item-1020650"><a
-                                href="https://fazolis.com/accesibility/">Accessibility</a></li>
-                        <li id="menu-item-214"
-                            class="menu-item menu-item-type-post_type menu-item-object-page menu-item-privacy-policy menu-item-214">
-                            <a rel="privacy-policy" href="https://fazolis.com/privacy-policy/">Privacy terms</a>
-                        </li>
-                        <li id="menu-item-1021304"
-                            class="menu-item menu-item-type-post_type menu-item-object-page menu-item-1021304"><a
-                                href="https://fazolis.com/terms-conditions/">Terms &amp; Conditions</a></li>
-                        <li id="menu-item-1022260"
-                            class="menu-item menu-item-type-post_type menu-item-object-page menu-item-1022260"><a
-                                href="https://fazolis.com/rewards-terms/">Rewards Terms and Conditions</a></li>
-                    </ul>
+                    <div class="footer-wrapper">
+                        <div class="footer-logo"><a href="/" class="footer-logo" role="navigation"
+                                aria-label="Homepage">{{ $post->title }} </a></div>@php
+                                    $menus_footer = getMenuParent(0, 1);
+                                @endphp <div
+                            class="footer-menu">
+                            <div class="menu-list-wrapper">
+                                <div class="menu-column">
+                                    <ul id="menu-footer-menu-2" class="">
+                                        <li id="menu-item-1021120"
+                                            class="menu-item menu-item-type-custom menu-item-object-custom menu-item-1021739">
+                                            <a href="#location">Location</a>
+                                        </li>
+                                        @if (!empty($post->content))
+                                            <li id="menu-item-1020419"
+                                                class="menu-item menu-item-type-custom menu-item-object-custom menu-item-1021739">
+                                                <a href="#overview">Overview</a>
+                                            </li>
+                                        @endif
+                                        @if ($aboutGroups->count())
+                                            <li id="menu-item-1022182"
+                                                class="menu-item menu-item-type-custom menu-item-object-custom menu-item-1021739">
+                                                <a href="#about">About</a>
+                                            </li>
+                                        @endif
+                                        @if ($photos->count())
+                                            <li id="menu-item-1020421"
+                                                class="menu-item menu-item-type-custom menu-item-object-custom menu-item-1021739">
+                                                <a target="_blank" href="#photos">Photos</a>
+                                            </li>
+                                        @endif
+                                        @if ($menus->count() || !empty($products))
+                                            <li id="menu-item-1020421"
+                                                class="menu-item menu-item-type-custom menu-item-object-custom menu-item-1021739">
+                                                <a target="_blank" href="#menu">Menu</a>
+                                            </li>
+                                        @endif
+                                        @if (!empty($comments) && collect($comments)->count())
+                                            <li id="menu-item-1021120"
+                                                class="menu-item menu-item-type-custom menu-item-object-custom menu-item-1021739">
+                                                <a href="#reviews">Reviews</a>
+                                            </li>
+                                        @endif
+                                    </ul>
+                                </div>
+                                @foreach ($menus_footer as $menu)
+                                    @php
+                                        $childs = getMenuParent($menu->id, 1);
+                                    @endphp @continue(empty($childs))
+                                    <div class="menu-column">
+                                        <h3>{{ $menu->title }}</h3>
+                                        <ul id="menu-our-company-1" class="">
+                                            @foreach ($childs as $child)
+                                                <li
+                                                    class="menu-item menu-item-type-post_type menu-item-object-page menu-item-1020628">
+                                                    <a href="{{ $child->link }}">{{ $child->title }}</a>
+                                                </li>
+                                            @endforeach
+                                        </ul>
+                                    </div>
+                                @endforeach
+                                <div class="menu-column mobile-socials-column">
+                                    <h3>Connect</h3>
+                                    <div class="footer-socials">
+                                        <ul>
+                                            <li><a href="#" target="_blank"><i
+                                                        class="fa-classic fa-brands fa-instagram"
+                                                        aria-hidden="true"></i><span class="screen-reader-text">Visit
+                                                        us on Instagram</span></a>
+                                            <li><a href="#" target="_blank"><i
+                                                        class="fa-classic fa-brands fa-facebook-f"
+                                                        aria-hidden="true"></i><span class="screen-reader-text">Visit
+                                                        us on Facebook</span></a>
+                                            <li><a href="#" target="_blank"><i
+                                                        class="fa-classic fa-brands fa-tiktok"
+                                                        aria-hidden="true"></i><span class="screen-reader-text">Visit
+                                                        us on Tiktok</span></a></li>
+                                        </ul>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
                 </div>
-            </div>
-            <div class="footer-copyrights">
-                &copy; Fazoli's<sup>Â®ï¸</sup> 2026 </div>
-        </footer><!-- #colophon -->
-    </div><!-- #page -->
-
-    <script type="speculationrules">
-{"prefetch":[{"source":"document","where":{"and":[{"href_matches":"/*"},{"not":{"href_matches":["/wp-*.php","/wp-admin/*","/wp-content/uploads/sites/8/*","/wp-content/*","/wp-content/plugins/*","/wp-content/themes/fatburger-fzls/*","/wp-content/themes/fatburger/*","/*\\?(.+)"]}},{"not":{"selector_matches":"a[rel~=\"nofollow\"]"}},{"not":{"selector_matches":".no-prefetch, .no-prefetch a"}}]},"eagerness":"conservative"}]}
-</script>
-    <script id="wpsl-cpt-info-window-template" type="text/template">
-    <div class="wpsl-info-window">
-		<p>
-			<strong><%= store %></strong>
-			<span class="add"><%= address %></span>
-			<% if ( address2 ) { %>
-			<span><%= address2 %></span>
-			<% } %>
-			<span><% if ( city ) { %><%= city %><% } %>, <% if ( state ) { %><%= state %><% } %> <% if ( zip ) { %><%= zip %><% } %></span>
-		</p>
-		<div class="wpsl-info-actions">
-		<a class="wpsl-directions" target="_blank" href="<%= direction_url %>">Directions</a>
-		</div>
-	</div>
-</script>
-    <script id="pace-js" src="https://fazolis.com/wp-content/themes/fatburger/assets/js/pace.js"></script>
-    <script id="wow-js" src="https://fazolis.com/wp-content/themes/fatburger/assets/js/wow.min.js"></script>
-    <script id="slick-js" src="https://fazolis.com/wp-content/themes/fatburger/assets/js/slick.min.js"></script>
-    <script id="fancybox-js" src="https://fazolis.com/wp-content/themes/fatburger/assets/js/fancybox.umd.js"></script>
-    <script id="accessibility-js" src="https://fazolis.com/wp-content/themes/fatburger/assets/js/accessibility.js"></script>
-    <script id="more-menu-js" src="https://fazolis.com/wp-content/themes/fatburger/assets/js/more-menu.js"></script>
-    <script id="menu-js" src="https://fazolis.com/wp-content/themes/fatburger/assets/js/menu.js"></script>
-    <script id="scripts-js" src="https://fazolis.com/wp-content/themes/fatburger/assets/js/scripts.js"></script>
-    <script id="menu-listing-categories-scroll-js-js"
-        src="https://fazolis.com/wp-content/themes/fatburger-fzls/assets/js/menu-listing-categories-scroll.js?ver=7.1.5">
-    </script>
-    <script id="matchHeight-js-js"
-        src="https://fazolis.com/wp-content/themes/fatburger-fzls/assets/js/jquery.matchHeight-min.js?ver=7.1.5"></script>
-    <script id="nouislider-js"
-        src="https://fazolis.com/wp-content/themes/fatburger-fzls/assets/js/nouislider.min.js?ver=7.1.5"></script>
-    <script id="theme-child-js-js"
-        src="https://fazolis.com/wp-content/themes/fatburger-fzls/assets/js/scripts.js?ver=7.1.5"></script>
-    <script id="locations-nearby-js"
-        src="https://fazolis.com/wp-content/themes/fatburger-fzls/assets/js/locations-nearby.js?ver=7.1.5"></script>
-
-    <script id="fzls-header-ordering-js"
-        src="https://fazolis.com/wp-content/themes/fatburger-fzls/assets/js/header-ordering.js?ver=1.1.4"></script>
-    <script id="locations-autocomplete-js"
-        src="https://fazolis.com/wp-content/themes/fatburger-fzls/assets/js/locations-autocomplete.js?ver=7.1.5"></script>
-    <script id="locations-google-js"
-        src="https://maps.googleapis.com/maps/api/js?key=AIzaSyCj7HYJIVLuYc_ZQQenz8JNNyjl2O9jg7I&#038;callback=initAutocomplete&#038;libraries=places&#038;v=weekly&#038;ver=7.1.5">
-    </script>
-
-    <script id="wpsl-js-js" src="https://fazolis.com/wp-content/plugins/wp-store-locator/js/wpsl-gmap.min.js?ver=2.2.261">
-    </script>
-    <script id="wpsl-gmap-js"
-        src="https://maps.google.com/maps/api/js?language=en&#038;region=us&#038;key=AIzaSyCj7HYJIVLuYc_ZQQenz8JNNyjl2O9jg7I&#038;v=quarterly&#038;callback=wpslCallback">
-    </script>
-    <script id="underscore-js" src="https://fazolis.com/wp-includes/js/underscore.min.js?ver=1.13.8"></script>
-    <script id="wp-emoji-settings" type="application/json">
-{"baseUrl":"https://s.w.org/images/core/emoji/17.0.2/72x72/","ext":".png","svgUrl":"https://s.w.org/images/core/emoji/17.0.2/svg/","svgExt":".svg","source":{"concatemoji":"https://fazolis.com/wp-includes/js/wp-emoji-release.min.js?ver=7.1.5"}}
-</script>
-
+                <div class="footer-links">
+                    <div class="container-medium">
+                        <ul id="menu-footer-links" class="">
+                            <li id="menu-item-1020650"
+                                class="menu-item menu-item-type-post_type menu-item-object-page menu-item-1020650"><a
+                                    href="#">Accessibility</a></li>
+                            <li id="menu-item-214"
+                                class="menu-item menu-item-type-post_type menu-item-object-page menu-item-privacy-policy menu-item-214">
+                                <a rel="privacy-policy" href="#">Privacy terms</a>
+                            </li>
+                            <li id="menu-item-1021304"
+                                class="menu-item menu-item-type-post_type menu-item-object-page menu-item-1021304"><a
+                                    href="#">Terms &amp;
+                                    Conditions</a></li>
+                            <li id="menu-item-1022260"
+                                class="menu-item menu-item-type-post_type menu-item-object-page menu-item-1022260"><a
+                                    href="#">Rewards Terms and Conditions</a></li>
+                        </ul>
+                    </div>
+                </div>
+                <div class="footer-copyrights">&copy; {{ $siteName }} {{ date('Y') }}</div>
+            </footer>
+            < !-- #colophon -->
+    </div>
+    < !-- #page -->
+        <script id="pace-js" src="{{ $brand2('js/pace.js') }}"></script>
+        <script id="wow-js" src="{{ $brand2('js/wow.min.js') }}"></script>
+        <script id="slick-js" src="{{ $brand2('js/slick.min.js') }}"></script>
+        <script id="fancybox-js" src="{{ $brand2('js/fancybox.umd.js') }}"></script>
+        <script id="accessibility-js" src="{{ $brand2('js/accessibility.js') }}"></script>
+        <script id="more-menu-js" src="{{ $brand2('js/more-menu.js') }}"></script>
+        <script id="menu-js" src="{{ $brand2('js/menu.js') }}"></script>
+        <script id="scripts-js" src="{{ $brand2('js/theme-scripts.js') }}"></script>
+        <script id="menu-listing-categories-scroll-js-js" src="{{ $brand2('js/menu-listing-categories-scroll.js') }}"></script>
+        <script id="matchHeight-js-js" src="{{ $brand2('js/jquery.matchHeight-min.js') }}"></script>
+        <script id="nouislider-js" src="{{ $brand2('js/nouislider.min.js') }}"></script>
+        <script id="theme-child-js-js" src="{{ $brand2('js/fzls-scripts.js') }}"></script>
+        <script id="locations-nearby-js" src="{{ $brand2('js/locations-nearby.js') }}"></script>
+        <script id="fzls-header-ordering-js" src="{{ $brand2('js/header-ordering.js') }}"></script>
+        <script id="locations-autocomplete-js" src="{{ $brand2('js/locations-autocomplete.js') }}"></script>
+        <script id="wpsl-js-js" src="{{ $brand2('js/wpsl-gmap.min.js') }}"></script>
+        <script id="underscore-js" src="{{ $brand2('js/underscore.min.js') }}"></script>
+        <script>
+            jQuery(function($) {
+                var $reviewsSlider = $('.reviews-comments-slider');
+                if (!$reviewsSlider.length) {
+                    return;
+                }
+                $reviewsSlider.slick({
+                    slidesToShow: 3,
+                    slidesToScroll: 1,
+                    dots: true,
+                    arrows: true,
+                    autoplay: true,
+                    autoplaySpeed: 5000,
+                    pauseOnHover: true,
+                    infinite: true,
+                    adaptiveHeight: true,
+                    prevArrow: '<button type="button" class="slick-prev review-slick-arrow" aria-label="Previous reviews"><span class="review-slick-arrow__icon" aria-hidden="true"></span></button>',
+                    nextArrow: '<button type="button" class="slick-next review-slick-arrow" aria-label="Next reviews"><span class="review-slick-arrow__icon" aria-hidden="true"></span></button>',
+                    responsive: [{
+                        breakpoint: 768,
+                        settings: {
+                            slidesToShow: 1,
+                            slidesToScroll: 1,
+                            arrows: false,
+                            centerMode: true,
+                            centerPadding: '20px',
+                            dots: true,
+                            infinite: true,
+                            adaptiveHeight: true
+                        }
+                    }]
+                });
+            });
+        </script>
 </body>
 
 </html>
-

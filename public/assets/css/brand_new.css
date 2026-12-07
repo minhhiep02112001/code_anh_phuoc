@@ -1,4 +1,17 @@
-﻿img:is([sizes=auto i],[sizes^="auto," i]) {
+﻿.brand-location-page .site-header .logo img {
+  max-height: 48px;
+  width: auto;
+  height: auto;
+}
+
+.brand-location-page .site-header .logo-text {
+  font-weight: 700;
+  font-size: 1.1rem;
+  color: #2b5233;
+  line-height: 1.2;
+}
+
+img:is([sizes=auto i],[sizes^="auto," i]) {
             contain-intrinsic-size: 3000px 1500px
         }
 
@@ -593,3 +606,489 @@ img.wp-smiley,
 #wpsl-base-gmap_0 {
                                                 height: 700px;
                                             }
+
+.photos-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  grid-template-rows: repeat(2, minmax(0, 1fr));
+  gap: 0.75rem;
+  list-style: none;
+  padding: 0;
+  margin: 1.5rem 0 0;
+}
+
+.photos-grid__item {
+  margin: 0;
+  min-width: 0;
+}
+
+.photos-grid__link {
+  display: block;
+  position: relative;
+  width: 100%;
+  aspect-ratio: 1 / 1;
+  overflow: hidden;
+  border-radius: 10px;
+  background: rgba(43, 82, 51, 0.06);
+  box-shadow: 0 4px 14px rgba(43, 82, 51, 0.08);
+}
+
+.photos-grid__link::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border: 1px solid rgba(43, 82, 51, 0.08);
+  border-radius: 10px;
+  pointer-events: none;
+}
+
+.photos-grid__link img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+  display: block;
+  transition: transform 0.35s ease;
+}
+
+.photos-grid__link:hover img,
+.photos-grid__link:focus-visible img {
+  transform: scale(1.04);
+}
+
+.photos-fancybox-extra {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+@media (max-width: 767px) {
+  .photos-grid,
+  .menu-photos-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-template-rows: none;
+    grid-auto-rows: auto;
+    gap: 0.5rem;
+  }
+}
+
+.menu-photos-grid {
+  margin-bottom: 0;
+}
+
+.menu-price-list {
+  margin-top: 0;
+}
+
+.menu-price-list--has-images {
+  margin-top: 2rem;
+  padding-top: 2rem;
+  border-top: 1px solid rgba(43, 82, 51, 0.12);
+}
+
+.menu-price-cat {
+  margin-bottom: 1.75rem;
+}
+
+.menu-price-cat:last-child {
+  margin-bottom: 0;
+}
+
+.menu-price-cat__title {
+  margin: 0 0 0.85rem;
+  font-size: 1.125rem;
+  font-weight: 700;
+  color: #2b5233;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+
+.menu-price-item {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 1.25rem;
+  padding: 0.7rem 0;
+  border-bottom: 1px dashed rgba(43, 82, 51, 0.2);
+  font-size: 0.975rem;
+  line-height: 1.45;
+  color: #3c3434;
+}
+
+.menu-price-item:last-child {
+  border-bottom: none;
+}
+
+.menu-price-item__name {
+  flex: 1;
+  min-width: 0;
+}
+
+.menu-price-item__price {
+  flex-shrink: 0;
+  font-weight: 700;
+  color: #e72e26;
+  white-space: nowrap;
+}
+
+.reviews-socials .reviews-comments-slider {
+    margin: 0 -12px;
+}
+
+.reviews-socials .reviews-comments-slider .slick-slide {
+  padding: 0 12px;
+  height: auto;
+}
+
+.reviews-socials .reviews-comments-slider .slick-track {
+  display: flex;
+  align-items: stretch;
+}
+
+.reviews-socials .review-slide {
+  list-style: none;
+  height: 100%;
+}
+
+.reviews-socials {
+  position: relative;
+  padding: 0 2.75rem 2.5rem;
+}
+
+.reviews-socials .review-card {
+  background: #fff;
+  border: 1px solid rgba(43, 82, 51, 0.1);
+  border-radius: 16px;
+  padding: 1.35rem 1.25rem 1.5rem;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 0.85rem;
+  box-shadow: 0 8px 24px rgba(43, 82, 51, 0.06);
+}
+
+.reviews-socials .review-card__header {
+  display: flex;
+  align-items: center;
+  gap: 0.85rem;
+}
+
+.reviews-socials .review-card__avatar {
+  width: 52px;
+  height: 52px;
+  flex-shrink: 0;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: inherit;
+  font-weight: 800;
+  font-size: 1.25rem;
+  line-height: 1;
+  color: #fff;
+  text-transform: uppercase;
+  letter-spacing: -0.02em;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.12);
+  border: 3px solid #fff;
+  outline: 1px solid rgba(43, 82, 51, 0.08);
+}
+
+.reviews-socials .review-card__avatar--0 {
+  background: linear-gradient(145deg, #2b5233 0%, #3d7a4a 100%);
+}
+
+.reviews-socials .review-card__avatar--1 {
+  background: linear-gradient(145deg, #c41e24 0%, #e72e26 100%);
+}
+
+.reviews-socials .review-card__avatar--2 {
+  background: linear-gradient(145deg, #c9a227 0%, #f0c419 100%);
+  color: #2b5233;
+}
+
+.reviews-socials .review-card__avatar--3 {
+  background: linear-gradient(145deg, #1e4d5c 0%, #2a7a8c 100%);
+}
+
+.reviews-socials .review-card__avatar--4 {
+  background: linear-gradient(145deg, #5c3d2e 0%, #8b5a42 100%);
+}
+
+.reviews-socials .review-card__meta {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.2rem;
+  min-width: 0;
+}
+
+.reviews-socials .review-card__name {
+  font-weight: 700;
+  font-size: 1.05rem;
+  color: #2b5233;
+  line-height: 1.25;
+}
+
+.reviews-socials .review-card__date {
+  font-size: 0.8125rem;
+  color: #6b7280;
+}
+
+.reviews-socials .review-card__stars {
+  color: #e72e26;
+  font-size: 0.85rem;
+  letter-spacing: 2px;
+}
+
+.reviews-socials .review-card__stars .inactive {
+  opacity: 0.25;
+}
+
+.reviews-socials .review-card__content {
+  font-size: 0.95rem;
+  line-height: 1.5;
+  color: #3c3434;
+  flex: 1;
+}
+
+.reviews-socials .review-card__content p:last-child {
+  margin-bottom: 0;
+}
+
+.reviews-socials .reviews-comments-slider.slick-slider {
+  position: relative;
+}
+
+.reviews-socials .review-slick-arrow {
+  position: absolute;
+  top: 42%;
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  border: none;
+  border-radius: 50%;
+  background: #e72e26;
+  box-shadow: 0 4px 14px rgba(231, 46, 38, 0.35);
+  z-index: 3;
+  transform: translateY(-50%);
+  transition: transform 0.2s ease, background 0.2s ease, opacity 0.2s ease;
+}
+
+.reviews-socials .review-slick-arrow::before {
+  display: none;
+}
+
+.reviews-socials .review-slick-arrow:hover,
+.reviews-socials .review-slick-arrow:focus-visible {
+  background: #c41e24;
+  transform: translateY(-50%) scale(1.05);
+}
+
+.reviews-socials .review-slick-arrow.slick-disabled {
+  opacity: 0.35;
+  cursor: default;
+  transform: translateY(-50%);
+}
+
+.reviews-socials .review-slick-arrow__icon {
+  display: block;
+  width: 10px;
+  height: 10px;
+  margin: 0 auto;
+  border-top: 2px solid #fff;
+  border-right: 2px solid #fff;
+}
+
+.reviews-socials .slick-prev.review-slick-arrow {
+  left: 0;
+  right: auto;
+}
+
+.reviews-socials .slick-prev .review-slick-arrow__icon {
+  transform: rotate(-135deg) translate(1px, -1px);
+}
+
+.reviews-socials .slick-next.review-slick-arrow {
+  left: auto;
+  right: 0;
+}
+
+.reviews-socials .slick-next .review-slick-arrow__icon {
+  transform: rotate(45deg) translate(-1px, 1px);
+}
+
+.reviews-socials .slick-dots {
+  bottom: 0;
+  line-height: 1;
+}
+
+.reviews-socials .slick-dots li {
+  width: 10px;
+  height: 10px;
+  margin: 0 5px;
+}
+
+.reviews-socials .slick-dots li button {
+  width: 10px;
+  height: 10px;
+  padding: 0;
+}
+
+.reviews-socials .slick-dots li button::before {
+  width: 10px;
+  height: 10px;
+  line-height: 10px;
+  font-size: 0;
+  opacity: 1;
+  border-radius: 50%;
+  background: #f0c419;
+  content: "";
+}
+
+.reviews-socials .slick-dots li.slick-active button::before {
+  background: #2b5233;
+  transform: scale(1.15);
+}
+
+@media (min-width: 768px) {
+  .reviews-socials .slick-prev.review-slick-arrow {
+    left: -6px;
+  }
+
+  .reviews-socials .slick-next.review-slick-arrow {
+    right: -6px;
+  }
+}
+
+@media (max-width: 767px) {
+  #reviews.page-section {
+    padding-bottom: 0.5rem;
+  }
+
+  #reviews .container-medium {
+    padding-left: 0.75rem;
+    padding-right: 0.75rem;
+  }
+
+  .reviews-socials {
+    padding: 0.25rem 0 0;
+    margin-top: 0.25rem;
+  }
+
+  .reviews-socials .reviews-comments-slider {
+    margin: 0 -0.35rem;
+    padding-bottom: 2.25rem;
+  }
+
+  .reviews-socials .reviews-comments-slider .slick-list {
+    overflow: visible;
+  }
+
+  .reviews-socials .reviews-comments-slider .slick-slide {
+    padding: 0 0.35rem;
+    height: auto;
+  }
+
+  .reviews-socials .reviews-comments-slider .slick-slide > div {
+    height: 100%;
+  }
+
+  .reviews-socials .review-card {
+    padding: 1.1rem 1rem 1.2rem;
+    border-radius: 14px;
+    min-height: 11.5rem;
+    box-shadow: 0 10px 28px rgba(43, 82, 51, 0.1);
+    border-color: rgba(43, 82, 51, 0.08);
+  }
+
+  .reviews-socials .review-card__header {
+    gap: 0.65rem;
+  }
+
+  .reviews-socials .review-card__avatar {
+    width: 46px;
+    height: 46px;
+    font-size: 1.05rem;
+    border-width: 2px;
+  }
+
+  .reviews-socials .review-card__name {
+    font-size: 0.98rem;
+    word-break: break-word;
+  }
+
+  .reviews-socials .review-card__date {
+    font-size: 0.75rem;
+  }
+
+  .reviews-socials .review-card__stars {
+    font-size: 0.8rem;
+    letter-spacing: 1px;
+  }
+
+  .reviews-socials .review-card__content {
+    font-size: 0.9rem;
+    line-height: 1.55;
+    max-height: 9.5rem;
+    overflow-y: auto;
+    -webkit-overflow-scrolling: touch;
+    padding-right: 0.15rem;
+  }
+
+  .reviews-socials .review-card__content::-webkit-scrollbar {
+    width: 4px;
+  }
+
+  .reviews-socials .review-card__content::-webkit-scrollbar-thumb {
+    background: rgba(43, 82, 51, 0.25);
+    border-radius: 4px;
+  }
+
+  .reviews-socials .slick-dots {
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 0.15rem;
+    margin: 0;
+    padding: 0;
+  }
+
+  .reviews-socials .slick-dots li {
+    width: auto;
+    height: auto;
+    margin: 0 3px;
+  }
+
+  .reviews-socials .slick-dots li button {
+    width: 8px;
+    height: 8px;
+    padding: 0;
+  }
+
+  .reviews-socials .slick-dots li button::before {
+    width: 8px;
+    height: 8px;
+    border-radius: 999px;
+    transition: width 0.2s ease, background 0.2s ease;
+  }
+
+  .reviews-socials .slick-dots li.slick-active {
+    margin: 0 5px;
+  }
+
+  .reviews-socials .slick-dots li.slick-active button::before {
+    width: 22px;
+    background: #2b5233;
+    transform: none;
+  }
+
+  .reviews-socials .review-slick-arrow {
+    display: none !important;
+  }
+}
