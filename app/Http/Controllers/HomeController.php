@@ -117,7 +117,7 @@ class HomeController extends Controller
             $data['products'] = $post->product()->get();
         }
         // $view = $post->type == 'top_list' ? 'front_end.topList' : 'front_end.brand_new'; 
-        return view(env('THEME_PAGE_BRAND', 'front_end.brand_new'), $data);
+        return view(env('THEME_PAGE_BRAND', 'front_end.brand'), $data);
     }
 
     public function menu($slug, $id = 0)
