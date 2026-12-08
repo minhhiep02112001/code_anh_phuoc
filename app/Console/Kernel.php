@@ -25,12 +25,8 @@ class Kernel extends ConsoleKernel
 
         $schedule->command('sitemap:create --function=sitemapPage')
             ->everyTenMinutes()
-            ->withoutOverlapping(60);
-
-        $schedule->command('convert:data --function=updatePost')
-            ->everyTenMinutes()
-            ->withoutOverlapping(120);
-
+            ->withoutOverlapping(60); 
+            
         $schedule->command('sitemap:create --function=sitemap')
             ->daily()
             ->withoutOverlapping(1440);
