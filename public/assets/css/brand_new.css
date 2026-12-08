@@ -1,14 +1,587 @@
-﻿.brand-location-page .site-header .logo img {
+﻿.brand-location-page {
+  scroll-behavior: smooth;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+.brand-location-page .site-header .logo {
+  display: inline-flex;
+  align-items: center;
+  max-width: min(52vw, 220px);
+  text-decoration: none;
+}
+
+.brand-location-page .site-header .logo img {
   max-height: 48px;
   width: auto;
   height: auto;
+  display: block;
 }
 
 .brand-location-page .site-header .logo-text {
   font-weight: 700;
-  font-size: 1.1rem;
+  font-size: clamp(0.95rem, 2.8vw, 1.1rem);
   color: #2b5233;
   line-height: 1.2;
+  letter-spacing: -0.01em;
+}
+
+.brand-location-page .site-content .page-section {
+  scroll-margin-top: 5.5rem;
+}
+
+.brand-location-page .container-medium,
+.brand-location-page .section-image_content .container {
+  width: 100%;
+  max-width: 1140px;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+.brand-location-page .intro-heading {
+  margin-bottom: 1.5rem;
+}
+
+.brand-location-page .intro-heading .intro-title {
+  letter-spacing: 0.06em;
+}
+
+.brand-location-page .listing-wrapper {
+  padding-bottom: 0.25rem;
+}
+
+.brand-location-page .section-hero .hero-title {
+  text-wrap: balance;
+  line-height: 1.08;
+}
+
+.brand-location-page .section-hero .hero-ctas {
+  gap: 0.75rem;
+  flex-wrap: wrap;
+}
+
+.brand-location-page .location-info .row {
+  row-gap: 1.75rem;
+}
+
+.brand-location-page .location-info .contact-info,
+.brand-location-page .location-info .hours-info {
+  height: 100%;
+  background: #fff;
+  border: 1px solid rgba(43, 82, 51, 0.1);
+  border-radius: 16px;
+  padding: 1.35rem 1.25rem 1.5rem;
+  box-shadow: 0 8px 24px rgba(43, 82, 51, 0.06);
+}
+
+.brand-location-page .location-info .contact-info .intro-heading,
+.brand-location-page .location-info .hours-info .intro-heading {
+  margin-bottom: 1rem;
+}
+
+.brand-location-page .location-meta-info .address,
+.brand-location-page .location-meta-info .phone {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.75rem;
+  line-height: 1.55;
+  margin-bottom: 0.85rem;
+}
+
+.brand-location-page .location-meta-info .address svg,
+.brand-location-page .location-meta-info .phone svg {
+  flex-shrink: 0;
+  margin-top: 0.15rem;
+}
+
+.brand-location-page .location-meta-info .phone a {
+  color: inherit;
+  text-decoration: none;
+  font-weight: 600;
+}
+
+.brand-location-page .location-meta-info .phone a:hover {
+  text-decoration: underline;
+}
+
+.brand-location-page .location-meta-info .cta-link a {
+  font-weight: 700;
+  text-underline-offset: 0.15em;
+}
+
+.brand-location-page .hour-listing {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.brand-location-page .hour-listing .day-info {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 1rem;
+  padding: 0.55rem 0;
+  border-bottom: 1px dashed rgba(43, 82, 51, 0.16);
+}
+
+.brand-location-page .hour-listing .day-info:last-child {
+  border-bottom: none;
+}
+
+.brand-location-page .hour-listing .day-info.today {
+  font-weight: 700;
+  background: rgba(43, 82, 51, 0.06);
+  margin: 0 -0.65rem;
+  padding-left: 0.65rem;
+  padding-right: 0.65rem;
+  border-radius: 8px;
+  border-bottom-color: transparent;
+}
+
+.brand-location-page .hour-listing .weekday {
+  text-transform: capitalize;
+}
+
+.brand-location-page .hour-listing .hour {
+  text-align: right;
+  white-space: nowrap;
+}
+
+.brand-location-page .map-container {
+  height: 100%;
+  min-height: 280px;
+  border-radius: 16px;
+  overflow: hidden;
+  border: 1px solid rgba(43, 82, 51, 0.1);
+  box-shadow: 0 8px 24px rgba(43, 82, 51, 0.06);
+  background: rgba(43, 82, 51, 0.04);
+}
+
+.brand-location-page .map-container iframe,
+.brand-location-page .map-container .wpsl-gmap-canvas {
+  width: 100%;
+  height: 100%;
+  min-height: 280px;
+  display: block;
+  border: 0;
+}
+
+.brand-location-page #overview.overview-content-wide .column-content {
+  width: 100%;
+  max-width: none;
+  margin: 0 auto;
+}
+
+.brand-location-page #overview.overview-content-wide .column-title-wrapper {
+  margin-bottom: 1.25rem;
+}
+
+.brand-location-page #overview .description {
+  font-size: 1rem;
+  line-height: 1.65;
+  color: #3c3434;
+  max-width: none;
+}
+
+.brand-location-page #overview .description p {
+  margin-bottom: 1rem;
+}
+
+.brand-location-page #overview .description p:last-child {
+  margin-bottom: 0;
+}
+
+.brand-location-page #about .content-list {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.85rem 1.25rem;
+  list-style: none;
+  margin: 1.25rem 0 0;
+  padding: 0;
+}
+
+.brand-location-page #about .content-list .list-item {
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
+  padding: 0.65rem 0.75rem;
+  background: #fff;
+  border: 1px solid rgba(43, 82, 51, 0.1);
+  border-radius: 12px;
+  font-weight: 600;
+  line-height: 1.35;
+}
+
+.brand-location-page .menu-price-list {
+  background: #fff;
+  border: 1px solid rgba(43, 82, 51, 0.1);
+  border-radius: 16px;
+  padding: 1.25rem 1.15rem;
+  box-shadow: 0 8px 24px rgba(43, 82, 51, 0.05);
+}
+
+.brand-location-page .site-footer .footer-wrapper {
+  gap: 1.5rem;
+}
+
+.brand-location-page .site-footer .footer-logo a {
+  font-weight: 700;
+  font-size: 1.05rem;
+  text-decoration: none;
+}
+
+.brand-location-page .site-footer .footer-menu a {
+  text-underline-offset: 0.18em;
+}
+
+.brand-location-page .site-footer .footer-copyrights {
+  text-align: center;
+  padding-top: 0.25rem;
+  opacity: 0.9;
+}
+
+@media (max-width: 991px) {
+  .brand-location-page #wpsl-base-gmap_0,
+  .brand-location-page .map-container {
+    min-height: 320px;
+  }
+}
+
+.brand-related {
+  scroll-margin-top: 5.5rem;
+}
+
+.brand-related-carousel {
+  display: flex;
+  gap: 1rem;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  scroll-padding-inline: 0.25rem;
+  scrollbar-width: none;
+  padding: 0.25rem 0.25rem 0.75rem;
+  margin: 0 -0.25rem;
+}
+
+.brand-related-carousel::-webkit-scrollbar {
+  display: none;
+}
+
+.brand-related-card {
+  flex: 0 0 min(280px, 78vw);
+  scroll-snap-align: start;
+  background: #fff;
+  border: 1px solid rgba(43, 82, 51, 0.1);
+  border-radius: 16px;
+  overflow: hidden;
+  box-shadow: 0 8px 24px rgba(43, 82, 51, 0.06);
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+
+.brand-related-card:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 12px 28px rgba(43, 82, 51, 0.1);
+}
+
+.brand-related-card__link {
+  display: block;
+  color: inherit;
+  text-decoration: none;
+  height: 100%;
+}
+
+.brand-related-card__img {
+  aspect-ratio: 4 / 3;
+  overflow: hidden;
+  background: rgba(43, 82, 51, 0.06);
+}
+
+.brand-related-card__img img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  transition: transform 0.35s ease;
+}
+
+.brand-related-card:hover .brand-related-card__img img {
+  transform: scale(1.04);
+}
+
+.brand-related-card__body {
+  padding: 1rem 1rem 1.15rem;
+}
+
+.brand-related-card__name {
+  margin: 0 0 0.35rem;
+  font-size: 1.05rem;
+  font-weight: 700;
+  line-height: 1.3;
+  color: #2b5233;
+}
+
+.brand-related-card__meta {
+  margin: 0;
+  font-size: 0.875rem;
+  line-height: 1.45;
+  color: #3c3434;
+  opacity: 0.85;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.brand-mobile-order-bar {
+  display: none;
+}
+
+@media (max-width: 767px) {
+  .brand-location-page .container-medium,
+  .brand-location-page .section-image_content .container {
+    padding-left: 1rem;
+    padding-right: 1rem;
+  }
+
+  .brand-location-page .page-section:not(.section-hero) .section-inner {
+    padding-top: 1.35rem;
+    padding-bottom: 1.5rem;
+  }
+
+  .brand-location-page .intro-heading {
+    margin-bottom: 1.15rem;
+  }
+
+  .brand-location-page .location-info .section-inner {
+    padding-top: 1.25rem;
+    padding-bottom: 1.75rem;
+  }
+
+  .brand-location-page .location-info .row {
+    row-gap: 1rem;
+    margin-left: 0;
+    margin-right: 0;
+  }
+
+  .brand-location-page .location-info .row > [class*='col-'] {
+    padding-left: 0;
+    padding-right: 0;
+  }
+
+  .brand-location-page .location-info .contact-info .intro-heading,
+  .brand-location-page .location-info .hours-info .intro-heading {
+    margin-bottom: 0.75rem;
+  }
+
+  .brand-location-page .location-meta-info .address svg {
+    width: 36px;
+    height: 37px;
+  }
+
+  .brand-location-page .location-meta-info .phone svg {
+    width: 20px;
+    height: 20px;
+  }
+
+  .brand-mobile-order-bar {
+    display: flex;
+    align-items: stretch;
+    gap: 0.65rem;
+    position: fixed;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    z-index: 10050;
+    padding: 0.65rem 1rem calc(0.7rem + env(safe-area-inset-bottom, 0px));
+    background: #2b5233;
+    border-top: 1px solid rgba(240, 196, 25, 0.35);
+    box-shadow: 0 -10px 28px rgba(43, 82, 51, 0.28);
+  }
+
+  .brand-mobile-order-bar .bt {
+    flex: 1 1 0;
+    min-width: 0;
+    min-height: 44px;
+    margin: 0;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 0.5rem 0.5rem;
+    font-size: 0.72rem;
+    line-height: 1.2;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  .brand-location-page {
+    padding-bottom: calc(5.15rem + env(safe-area-inset-bottom, 0px));
+  }
+
+  .brand-location-page .site-footer {
+    padding-bottom: calc(0.5rem + env(safe-area-inset-bottom, 0px));
+  }
+
+  .brand-location-page .section-hero .hero-ctas {
+    display: none;
+  }
+
+  .brand-location-page .header-end .fzls-header-order {
+    display: none;
+  }
+
+  .brand-location-page .fzls-ordering-bar {
+    margin-bottom: 0;
+  }
+
+  .brand-location-page .site-content .page-section {
+    scroll-margin-top: 4.75rem;
+  }
+
+  .brand-location-page .section-hero .hero-title {
+    font-size: clamp(1.65rem, 7vw, 2.25rem);
+  }
+
+  .brand-location-page .location-info .contact-info,
+  .brand-location-page .location-info .hours-info {
+    padding: 1.2rem 1.15rem 1.3rem;
+    border-radius: 14px;
+  }
+
+  .brand-location-page .map-container {
+    min-height: 250px;
+  }
+
+  .brand-location-page .hour-listing .day-info {
+    padding: 0.5rem 0;
+  }
+
+  .brand-location-page .hour-listing .day-info.today {
+    margin-left: -0.5rem;
+    margin-right: -0.5rem;
+    padding-left: 0.5rem;
+    padding-right: 0.5rem;
+  }
+
+  .brand-location-page .pace,
+  .brand-location-page .pace-progress,
+  .brand-location-page .pace-activity {
+    display: none !important;
+  }
+
+  .brand-location-page #about .content-list {
+    grid-template-columns: 1fr;
+  }
+
+  .brand-location-page .menu-price-list {
+    padding: 1rem 0.9rem;
+    border-radius: 14px;
+  }
+
+  .brand-location-page .menu-price-item {
+    gap: 0.85rem;
+    font-size: 0.92rem;
+  }
+
+  .brand-location-page .photos-grid {
+    margin-top: 1.1rem;
+  }
+
+  .brand-location-page .brand-related-carousel {
+    gap: 0.75rem;
+    padding-bottom: 0.5rem;
+  }
+
+  .brand-location-page .brand-related-card {
+    flex-basis: min(260px, 82vw);
+    border-radius: 14px;
+  }
+
+  .brand-location-page .brand-related-card__body {
+    padding: 0.9rem 0.95rem 1rem;
+  }
+
+  .brand-location-page .site-footer .menu-list-wrapper {
+    row-gap: 1.25rem;
+  }
+}
+
+@media (min-width: 992px) {
+  .brand-location-page .site-content .page-section:not(.section-hero) .section-inner {
+    padding-top: 2.75rem;
+    padding-bottom: 2.75rem;
+  }
+
+  .brand-location-page .location-info .section-inner {
+    padding-top: 3rem;
+    padding-bottom: 3rem;
+  }
+
+  .brand-location-page .location-info .row {
+    row-gap: 2rem;
+    margin-left: -1rem;
+    margin-right: -1rem;
+  }
+
+  .brand-location-page .location-info .row > [class*='col-'] {
+    padding-left: 1rem;
+    padding-right: 1rem;
+  }
+
+  .brand-location-page .intro-heading {
+    margin-bottom: 2rem;
+  }
+
+  .brand-location-page #overview.overview-content-wide .description {
+    font-size: 1.05rem;
+    line-height: 1.7;
+  }
+
+  .brand-location-page #about .content-list {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 1rem 1.35rem;
+    margin-top: 1.75rem;
+  }
+
+  .brand-location-page .photos-grid,
+  .brand-location-page .menu-photos-grid {
+    gap: 1rem;
+    margin-top: 1.75rem;
+  }
+
+  .brand-location-page .menu-price-list {
+    margin-top: 0.5rem;
+    padding: 1.5rem 1.35rem;
+  }
+
+  .brand-location-page .menu-price-list--has-images {
+    margin-top: 2.75rem;
+    padding-top: 2.75rem;
+  }
+
+  .brand-location-page .menu-price-cat {
+    margin-bottom: 2rem;
+  }
+
+  .brand-location-page .reviews-socials {
+    margin-top: 0.75rem;
+    padding-bottom: 3rem;
+  }
+
+  .brand-location-page .listing-wrapper {
+    padding-bottom: 0.5rem;
+  }
+
+  .brand-location-page .brand-related-carousel {
+    gap: 1.15rem;
+    margin-top: 0.25rem;
+  }
+
+  .brand-location-page .brand-related-card {
+    flex-basis: min(300px, 32%);
+  }
 }
 
 img:is([sizes=auto i],[sizes^="auto," i]) {

@@ -25,7 +25,20 @@
     $brand2 = static fn(string $path): string => asset('brand_2/' . ltrim($path, '/'));
     $config_website = getValueSetting('config_website');
     $siteName = $config_website->website ?? ($post->title ?? config('app.name'));
-    $siteLogo = getImageThumb($config_website->logo_header ?? ($config_website->logo ?? ''));
+    $headerTitle = !empty($post->title) ? $post->title : $siteName;
+    $productList = collect($products ?? []);
+    $menus_footer = getMenuParent(0, 1);
+    $footerEmail = $config_website->email ?? '';
+    $config_social = getValueSetting('config_social');
+    $footerSocials = [
+        ['key' => 'facebook', 'icon' => 'fa-facebook', 'label' => 'Facebook'],
+        ['key' => 'twitter', 'icon' => 'fa-twitter', 'label' => 'Twitter'],
+        ['key' => 'instagram', 'icon' => 'fa-instagram', 'label' => 'Instagram'],
+        ['key' => 'pinterest', 'icon' => 'fa-pinterest', 'label' => 'Pinterest'],
+        ['key' => '_dribbble', 'icon' => 'fa-dribbble', 'label' => 'Dribbble'],
+        ['key' => '_google', 'icon' => 'fa-google', 'label' => 'Google'],
+    ];
+    $footerLogoImg = getImageThumb($config_website->logo_footer ?? ($config_website->logo_header ?? ''));
 @endphp
 
 
@@ -40,17 +53,20 @@
     <meta name="format-detection" content="telephone=no">
     <meta name='robots' content='index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1' />
 
-    @includes('front_end.block.config_seo_header')
+    @include('front_end.block.config_seo_header')
     <link rel='stylesheet' id='wpsl-styles-css' href='{{ $brand2('css/wpsl-styles.min.css') }}' media='all' />
-    <link rel='stylesheet' id='bootstrap-reboot-css' href='{{ $brand2('css/bootstrap-reboot.min.css') }}' media='all' />
+    <link rel='stylesheet' id='bootstrap-reboot-css' href='{{ $brand2('css/bootstrap-reboot.min.css') }}'
+        media='all' />
     <link rel='stylesheet' id='bootstrap-grid-css' href='{{ $brand2('css/bootstrap-grid.min.css') }}' media='all' />
     <link rel='stylesheet' id='slick-css' href='{{ $brand2('css/slick.css') }}' media='all' />
     <link rel='stylesheet' id='fancybox-css' href='{{ $brand2('css/fancybox.css') }}' media='all' />
     <link rel='stylesheet' id='styles-css' href='{{ $brand2('css/style-less.css') }}' media='all' />
     <link rel='stylesheet' id='main-css' href='{{ $brand2('css/style.css') }}' media='all' />
-    <link rel='stylesheet' id='theme-child-nouislider-css' href='{{ $brand2('css/nouislider.min.css') }}' media='all' />
+    <link rel='stylesheet' id='theme-child-nouislider-css' href='{{ $brand2('css/nouislider.min.css') }}'
+        media='all' />
     <link rel='stylesheet' id='theme-child-less-css' href='{{ $brand2('css/fzls-styles.css') }}' media='all' />
     <link rel='stylesheet' id='brand-custom-css' href='{{ $brand2('css/brand_custom.css') }}' media='all' />
+    <link rel="stylesheet" href="{{ asset('assets/font-awesome-4.7/css/font-awesome.css') }}" media="all" />
     <script id="jquery-core-js" src="{{ $brand2('js/jquery.min.js') }}"></script>
     <script id="jquery-migrate-js" src="{{ $brand2('js/jquery-migrate.min.js') }}"></script>
     <script>
@@ -58,6 +74,17 @@
     </script>
     <script src="{{ $brand2('js/brand_config.js') }}"></script>
     <script id="wpso-front-scripts-js" src="{{ $brand2('js/wpso-front-scripts.js') }}"></script>
+    <style>
+       @media (max-width: 768px) {
+       .header-bar { 
+    gap: 16px;
+    height: 50px;
+    min-height: 50px;
+    padding: 0px 20px;
+    
+}
+       }
+    </style>
 </head>
 
 <body class="brand-location-page">
@@ -87,38 +114,32 @@
                                 </svg>
                             </span>
                         </button>
-                        <a href="{{ url('/') }}" class="logo" aria-label="{{ $siteName }}">
-                            @if (!empty($siteLogo))
-                                <img src="{{ $siteLogo }}" alt="{{ $siteName }}" loading="lazy">
-                            @else
-                                <span class="logo-text">{{ $siteName }}</span>
-                            @endif
+                        <a href="{{ url()->current() }}#page" class="logo logo--post-title"
+                            aria-label="{{ $headerTitle }}">
+                            <span class="logo-text" title="{{ $headerTitle }}">{{ $headerTitle }}</span>
                         </a>
                         <nav class="header-menu" aria-label="Primary">
                             <ul id="menu-primary-menu" class="">
-                                @if (!empty($post->content))
-                                    <li id="menu-item-1020419"
-                                        class="menu-item menu-item-type-post_type menu-item-object-page menu-item-1020419">
-                                        <a href="#overview">Overview</a>
-                                    </li>
-                                @endif
-
                                 @if ($aboutGroups->count())
                                     <li id="menu-item-1022182"
                                         class="menu-item menu-item-type-post_type menu-item-object-page menu-item-1022182">
                                         <a href="#about">About</a>
                                     </li>
                                 @endif
-                                @if ($photos->count())
-                                    <li id="menu-item-1020421"
-                                        class="menu-item menu-item-type-custom menu-item-object-custom menu-item-1020421">
-                                        <a target="_blank" href="#photos">Photos</a>
+                                @if (!empty($post->content))
+                                    <li id="menu-item-1020419"
+                                        class="menu-item menu-item-type-post_type menu-item-object-page menu-item-1020419">
+                                        <a href="#overview">Overview</a>
                                     </li>
                                 @endif
-                                @if ($menus->count() || !empty($products))
-                                    <li id="menu-item-1020421"
-                                        class="menu-item menu-item-type-custom menu-item-object-custom menu-item-1020421">
-                                        <a target="_blank" href="#menu">Menu</a>
+                                @if ($photos->count())
+                                    <li class="menu-item menu-item-type-custom menu-item-object-custom">
+                                        <a href="#photos">Photos</a>
+                                    </li>
+                                @endif
+                                @if ($menus->count() || $productList->count())
+                                    <li class="menu-item menu-item-type-custom menu-item-object-custom">
+                                        <a href="#menu">Menu</a>
                                     </li>
                                 @endif
 
@@ -130,8 +151,7 @@
                                 @endif
 
 
-                                <li id="menu-item-1021120"
-                                    class="menu-item menu-item-type-post_type menu-item-object-page menu-item-1021120">
+                                <li class="menu-item menu-item-type-post_type menu-item-object-page">
                                     <a href="#location">Location</a>
                                 </li>
 
@@ -163,8 +183,7 @@
                         </nav>
                     </div>
                     <div class="header-end">
-                        <a class="fzls-ordering-chip" href="#location"
-                            aria-label="Select a location">
+                        <a class="fzls-ordering-chip" href="javascript:void(0);" aria-label="Select a location">
                             <span class="fzls-ordering__pin" aria-hidden="true"><svg width="16" height="16"
                                     viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg"
                                     aria-hidden="true" focusable="false">
@@ -188,10 +207,10 @@
                                 </svg>
                             </span>
                         </a>
-                        <a class="fzls-header-order" href="#location">Order now</a>
+                        <a class="fzls-header-order" href="javascript:void(0);">Order now</a>
                     </div>
                 </div>
-                <a class="fzls-ordering-bar" href="#location" aria-label="Select a location">
+                <a class="fzls-ordering-bar" href="javascript:void(0);" aria-label="Select a location">
                     <span class="fzls-ordering__pin" aria-hidden="true"><svg width="16" height="16"
                             viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"
                             focusable="false">
@@ -239,13 +258,13 @@
                                         stroke="#D01240" stroke-width="3" stroke-linejoin="round" />
                                 </svg> </a>
                             <div class="top-wrapper">
-                                <a class="bt" href="#" target="_blank"><span>Order
+                                <a class="bt" href="javascript:void(0);" target="_blank"><span>Order
                                         Now</span></a>
                                 <ul id="menu-footer-menu-1" class="">
                                     <li id="menu-item-1020624"
                                         class="menu-item menu-item-type-post_type menu-item-object-page menu-item-1020624">
-                                        <a href="#menu"><span>Menu</span><svg width="27"
-                                                height="16" viewBox="0 0 27 16" fill="none"
+                                        <a href="#menu"><span>Menu</span><svg width="27" height="16"
+                                                viewBox="0 0 27 16" fill="none"
                                                 xmlns="http://www.w3.org/2000/svg">
                                                 <path
                                                     d="M26.7071 8.70711C27.0976 8.31658 27.0976 7.68342 26.7071 7.2929L20.3431 0.928934C19.9526 0.53841 19.3195 0.538409 18.9289 0.928934C18.5384 1.31946 18.5384 1.95262 18.9289 2.34315L24.5858 8L18.9289 13.6569C18.5384 14.0474 18.5384 14.6805 18.9289 15.0711C19.3195 15.4616 19.9526 15.4616 20.3431 15.0711L26.7071 8.70711ZM-8.74228e-08 9L26 9L26 7L8.74228e-08 7L-8.74228e-08 9Z">
@@ -254,8 +273,8 @@
                                     </li>
                                     <li id="menu-item-1022186"
                                         class="menu-item menu-item-type-post_type menu-item-object-page menu-item-1022186">
-                                        <a href="#location"><span>Locations</span><svg
-                                                width="27" height="16" viewBox="0 0 27 16" fill="none"
+                                        <a href="#location"><span>Locations</span><svg width="27" height="16"
+                                                viewBox="0 0 27 16" fill="none"
                                                 xmlns="http://www.w3.org/2000/svg">
                                                 <path
                                                     d="M26.7071 8.70711C27.0976 8.31658 27.0976 7.68342 26.7071 7.2929L20.3431 0.928934C19.9526 0.53841 19.3195 0.538409 18.9289 0.928934C18.5384 1.31946 18.5384 1.95262 18.9289 2.34315L24.5858 8L18.9289 13.6569C18.5384 14.0474 18.5384 14.6805 18.9289 15.0711C19.3195 15.4616 19.9526 15.4616 20.3431 15.0711L26.7071 8.70711ZM-8.74228e-08 9L26 9L26 7L8.74228e-08 7L-8.74228e-08 9Z">
@@ -267,16 +286,16 @@
                             <div class="middle-wrapper">
                                 <h3>On this page</h3>
                                 <ul id="menu-side-explore" class="">
-                                    @if (!empty($post->content))
-                                        <li><a href="#overview">Overview</a></li>
-                                    @endif
                                     @if ($aboutGroups->count())
                                         <li><a href="#about">About</a></li>
+                                    @endif
+                                    @if (!empty($post->content))
+                                        <li><a href="#overview">Overview</a></li>
                                     @endif
                                     @if ($photos->count())
                                         <li><a href="#photos">Photos</a></li>
                                     @endif
-                                    @if ($menus->count() || !empty($products))
+                                    @if ($menus->count() || $productList->count())
                                         <li><a href="#menu">Menu</a></li>
                                     @endif
                                     @if (!empty($comments) && collect($comments)->count())
@@ -286,7 +305,7 @@
                                 </ul>
                             </div>
                             <div class="bottom-wrapper">
-                                <a class="bt" href="#" target="_self">Order
+                                <a class="bt" href="javascript:void(0);" target="_self">Order
                                     Now</a>
                                 <div class="footer-socials">
                                     <ul>
@@ -336,7 +355,7 @@
                 </div>
                 <div class="fzls-confirm__body">
                     <div class="fzls-confirm__copy">
-                        <p class="fzls-confirm__lead">Youâ€™re about to order from:</p>
+                        <p class="fzls-confirm__lead">You're about to order from:</p>
                         <p class="fzls-confirm__place" id="fzls-confirm-place"></p>
                         <p class="fzls-confirm__support" id="fzls-confirm-support">Please confirm your selected
                             restaurant</p>
@@ -352,16 +371,17 @@
         </div>
 
         <div class="site-content-contain">
-            <div id="content" class="site-content">
+            <div id="content" class="site-content" role="main">
                 <section class="page-section section-hero">
                     <div class="section-inner">
                         <div class="hero-wrapper-slide">
                             <div class="hero-wrapper has-mobile-image">
                                 <picture class="image-background">
                                     <source media="(max-width: 480px)" srcset="">
-                                    <source media="(min-width: 481px)" srcset="{{ getImageThumb($post->thumbnail) }}">
+                                    <source media="(min-width: 481px)"
+                                        srcset="{{ getImageThumb($post->thumbnail) }}">
                                     <img class="image-cover" src="{{ getImageThumb($post->thumbnail) }}"
-                                        alt="">
+                                        alt="{{ $post->title }}">
                                 </picture>
                                 <div class="container">
                                     <div class="hero-content">
@@ -370,9 +390,9 @@
                                                 <h1 class="hero-title">{{ $post->title }}</h1>
 
                                                 <div class="hero-ctas">
-                                                    <a class="bt" href="#" target="_blank">Order
+                                                    <a class="bt" href="javascript:void(0);" target="_blank">Order
                                                         Now</a>
-                                                    <a class="bt bt-green" href="#g" target="_blank">Order
+                                                    <a class="bt bt-green" href="javascript:void(0);" target="_blank">Order
                                                         Catering</a>
                                                 </div>
                                             </div>
@@ -385,10 +405,9 @@
                     </div>
                 </section>
 
-                <section class="page-section location-info">
+                <section id="location" class="page-section location-info">
                     <div class="section-inner">
                         <div class="container-medium">
-                            
                             <div class="row">
                                 <div class="col-md-6 col-lg-4">
                                     <div class="contact-info">
@@ -398,20 +417,17 @@
                                         <div class="location-meta-info">
                                             <p class="address">
                                                 <svg width="48" height="49" viewBox="0 0 48 49"
-                                                    fill="none" xmlns="http://www.w3.org/2000/svg">
-                                                    <g id="Icons">
-                                                        <path id="Vector"
-                                                            d="M24 2.5C28.7739 2.5 33.3523 4.39642 36.7279 7.77208C40.1036 11.1477 42 15.7261 42 20.5C42 27.952 36.32 35.76 25.2 44.1C24.8538 44.3596 24.4327 44.5 24 44.5C23.5673 44.5 23.1462 44.3596 22.8 44.1C11.68 35.76 6 27.952 6 20.5C6 15.7261 7.89642 11.1477 11.2721 7.77208C14.6477 4.39642 19.2261 2.5 24 2.5ZM24 14.5C22.4087 14.5 20.8826 15.1321 19.7574 16.2574C18.6321 17.3826 18 18.9087 18 20.5C18 22.0913 18.6321 23.6174 19.7574 24.7426C20.8826 25.8679 22.4087 26.5 24 26.5C25.5913 26.5 27.1174 25.8679 28.2426 24.7426C29.3679 23.6174 30 22.0913 30 20.5C30 18.9087 29.3679 17.3826 28.2426 16.2574C27.1174 15.1321 25.5913 14.5 24 14.5Z"
-                                                            fill="#E72E26" />
-                                                    </g>
+                                                    fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                                                    <path
+                                                        d="M24 2.5C28.7739 2.5 33.3523 4.39642 36.7279 7.77208C40.1036 11.1477 42 15.7261 42 20.5C42 27.952 36.32 35.76 25.2 44.1C24.8538 44.3596 24.4327 44.5 24 44.5C23.5673 44.5 23.1462 44.3596 22.8 44.1C11.68 35.76 6 27.952 6 20.5C6 15.7261 7.89642 11.1477 11.2721 7.77208C14.6477 4.39642 19.2261 2.5 24 2.5ZM24 14.5C22.4087 14.5 20.8826 15.1321 19.7574 16.2574C18.6321 17.3826 18 18.9087 18 20.5C18 22.0913 18.6321 23.6174 19.7574 24.7426C20.8826 25.8679 22.4087 26.5 24 26.5C25.5913 26.5 27.1174 25.8679 28.2426 24.7426C29.3679 23.6174 30 22.0913 30 20.5C30 18.9087 29.3679 17.3826 28.2426 16.2574C27.1174 15.1321 25.5913 14.5 24 14.5Z"
+                                                        fill="#E72E26" />
                                                 </svg>
                                                 {!! nl2br(e($postAddress ?: 'Address not available')) !!}
                                             </p>
                                             @if (!empty($post->phone))
                                                 <p class="phone">
-                                                    <svg xmlns="http://www.w3.org/2000/svg" height="24"
-                                                        width="24"
-                                                        viewBox="0 0 512 512"><!--!Font Awesome Free 6.5.2 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free Copyright 2024 Fonticons, Inc.-->
+                                                    <svg xmlns="http://www.w3.org/2000/svg" height="24" width="24"
+                                                        viewBox="0 0 512 512" aria-hidden="true">
                                                         <path fill="#e72e26"
                                                             d="M164.9 24.6c-7.7-18.6-28-28.5-47.4-23.2l-88 24C12.1 30.2 0 46 0 64C0 311.4 200.6 512 448 512c18 0 33.8-12.1 38.6-29.5l24-88c5.3-19.4-4.6-39.7-23.2-47.4l-96-40c-16.3-6.8-35.2-2.1-46.3 11.6L304.7 368C234.3 334.7 177.3 277.7 144 207.3L193.3 167c13.7-11.2 18.4-30 11.6-46.3l-40-96z" />
                                                     </svg>
@@ -420,13 +436,12 @@
                                                 </p>
                                             @endif
                                             <div class="cta-link">
-                                                <a href="{{ $postMapLink }}" target="_blank" rel="noopener">Get
-                                                    Directions</a>
+                                                <a href="{{ $postMapLink }}" target="_blank"
+                                                    rel="noopener noreferrer">Get Directions</a>
                                             </div>
                                         </div>
                                     </div>
                                 </div>
-
                                 <div class="col-md-6 col-lg-4">
                                     <div class="hours-info">
                                         <div class="intro-heading">
@@ -451,7 +466,6 @@
                                         @endif
                                     </div>
                                 </div>
-
                                 <div class="col-lg-4">
                                     <div class="map-container">
                                         @if (!empty($post->iframe_map))
@@ -466,40 +480,6 @@
                     </div>
                 </section>
 
-                @if (!empty($post->content))
-                    <section id="overview" class="page-section section-image_content wow animated">
-                        <div class="section-inner">
-                            <div class="container">
-                                <div class="section-row image-position-left image-size-default">
-                                    @if (!empty($post->thumbnail))
-                                        <div class="column-image">
-                                            <div class="column-image-inner default">
-                                                <img class="image-cover"
-                                                    src="{{ getImageThumb($post->thumbnail) }}"
-                                                    alt="{{ $post->title }}" loading="lazy">
-                                                <div class="box-shadow"></div>
-                                            </div>
-                                        </div>
-                                    @endif
-                                    <div class="column-content">
-                                        <div class="column-title-wrapper">
-                                            <h2 class="column-title">
-                                                <span class="span-title">About {{ $post->title }}</span>
-                                                <span class="title-graphic">
-                                                    <span class="title-graphic-helper"></span>
-                                                    <span class="title-graphic-inner"></span>
-                                                </span>
-                                            </h2>
-                                        </div>
-                                        <div class="description">
-                                            {!! $post->content !!}
-                                        </div>
-                                    </div>
-                                </div>
-                            </div>
-                        </div>
-                    </section>
-                @endif
                 @if (!empty($aboutGroups) && $aboutGroups->count())
                     <section id="about" class="page-section section-amenities_list wow animated">
                         <div class="section-inner background-graphics both wow animated">
@@ -546,9 +526,79 @@
                         </div>
                     </section>
                 @endif
-                @php
-                    $productList = collect($products ?? []);
-                @endphp
+                @if (!empty($post->content))
+                    <section id="overview" class="page-section section-image_content overview-content-wide wow animated"
+                        aria-labelledby="overview-heading">
+                        <div class="section-inner">
+                            <div class="container-medium">
+                                <div class="column-content">
+                                    <header class="column-title-wrapper">
+                                        <h2 id="overview-heading" class="column-title">
+                                            <span class="span-title">About {{ $post->title }}</span>
+                                            <span class="title-graphic" aria-hidden="true">
+                                                <span class="title-graphic-helper"></span>
+                                                <span class="title-graphic-inner"></span>
+                                            </span>
+                                        </h2>
+                                    </header>
+                                    <div class="description entry-content brand-overview-prose">
+                                        {!! $post->content !!}
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </section>
+                @endif
+
+                @if (!empty($photos) && $photos->count())
+                    <section id="photos" class="page-section section-amenities_list wow animated">
+                        <div class="section-inner background-graphics both wow animated">
+                            <div class="container-medium">
+                                <div class="listing-wrapper">
+                                    <div class="intro-heading align-heading-icon-middle wow animated">
+                                        <div class="heading-content">
+                                            <div class="heading-icon-group">
+                                                <div class="heading-icon heading-icon-left icon-color-red"></div>
+                                            </div>
+                                            <div class="heading-titles title-graphic-">
+                                                <h2 class="intro-title">Photos</h2>
+                                            </div>
+                                            <div class="heading-icon-group">
+                                                <div class="heading-icon heading-icon-right icon-color-red"></div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <ul class="photos-grid">
+                                        @foreach ($photos->take(8) as $k => $photo)
+                                            @php
+                                                $photoSrc = getImageThumb($photo->thumbnail);
+                                                $photoAlt = 'Photo ' . ($k + 1) . ' – ' . $post->title;
+                                            @endphp
+                                            <li class="photos-grid__item">
+                                                <a class="photos-grid__link" href="{{ $photoSrc }}"
+                                                    data-fancybox="brand-photos" data-caption="{{ $photoAlt }}">
+                                                    <img src="{{ $photoSrc }}" alt="{{ $photoAlt }}"
+                                                        loading="lazy" width="400" height="400">
+                                                </a>
+                                            </li>
+                                        @endforeach
+                                    </ul>
+                                    @foreach ($photos->slice(8) as $k => $photo)
+                                        @php
+                                            $photoIndex = $k + 9;
+                                            $photoSrc = getImageThumb($photo->thumbnail);
+                                            $photoAlt = 'Photo ' . $photoIndex . ' – ' . $post->title;
+                                        @endphp
+                                        <a class="photos-fancybox-extra" href="{{ $photoSrc }}"
+                                            data-fancybox="brand-photos" data-caption="{{ $photoAlt }}"
+                                            tabindex="-1" aria-hidden="true"></a>
+                                    @endforeach
+                                </div>
+                            </div>
+                        </div>
+                    </section>
+                @endif
+
                 @if ($menus->count() || $productList->count())
                     <section id="menu" class="page-section section-amenities_list wow animated">
                         <div class="section-inner background-graphics both wow animated">
@@ -625,62 +675,6 @@
                     </section>
                 @endif
 
-
-                @if (!empty($photos) && $photos->count())
-                    <section id="photos" class="page-section section-amenities_list wow animated">
-                        <div class="section-inner background-graphics both wow animated">
-                            <div class="container-medium">
-                                <div class="listing-wrapper">
-                                    <div class="intro-heading align-heading-icon-middle wow animated">
-
-                                        <div class="heading-content">
-                                            <div class="heading-icon-group">
-                                                <div class="heading-icon heading-icon-left icon-color-red">
-                                                </div>
-                                            </div>
-                                            <div class="heading-titles title-graphic-">
-                                                <h2 class="intro-title ">Photos</h2>
-                                            </div>
-                                            <div class="heading-icon-group">
-                                                <div class="heading-icon heading-icon-right icon-color-red">
-                                                </div>
-                                            </div>
-                                        </div>
-
-
-                                    </div>
-
-                                    <ul class="photos-grid">
-                                        @foreach ($photos->take(8) as $k => $photo)
-                                            @php
-                                                $photoSrc = getImageThumb($photo->thumbnail);
-                                                $photoAlt = 'Photo ' . ($k + 1) . ' – ' . $post->title;
-                                            @endphp
-                                            <li class="photos-grid__item">
-                                                <a class="photos-grid__link" href="{{ $photoSrc }}"
-                                                    data-fancybox="brand-photos" data-caption="{{ $photoAlt }}">
-                                                    <img src="{{ $photoSrc }}" alt="{{ $photoAlt }}"
-                                                        loading="lazy" width="400" height="400">
-                                                </a>
-                                            </li>
-                                        @endforeach
-                                    </ul>
-                                    @foreach ($photos->slice(8) as $k => $photo)
-                                        @php
-                                            $photoIndex = $k + 9;
-                                            $photoSrc = getImageThumb($photo->thumbnail);
-                                            $photoAlt = 'Photo ' . $photoIndex . ' – ' . $post->title;
-                                        @endphp
-                                        <a class="photos-fancybox-extra" href="{{ $photoSrc }}"
-                                            data-fancybox="brand-photos" data-caption="{{ $photoAlt }}"
-                                            tabindex="-1" aria-hidden="true"></a>
-                                    @endforeach
-                                </div>
-                            </div>
-                        </div>
-                    </section>
-                @endif
-
                 @if (!empty($comments) && collect($comments)->count())
                     <section id="reviews" class="page-section section-gallery wow animated">
                         <div class="section-inner wow animated">
@@ -750,119 +744,166 @@
                         </div>
                     </section>
                 @endif
-            </div> 
-        </div> 
-            <footer id="footer" class="site-footer" role="contentinfo">
-                <div class="container-medium">
-                    <div class="footer-wrapper">
-                        <div class="footer-logo"><a href="/" class="footer-logo" role="navigation"
-                                aria-label="Homepage">{{ $post->title }} </a></div>@php
-                                    $menus_footer = getMenuParent(0, 1);
-                                @endphp <div
-                            class="footer-menu">
-                            <div class="menu-list-wrapper">
-                                <div class="menu-column">
-                                    <ul id="menu-footer-menu-2" class="">
-                                        <li id="menu-item-1021120"
-                                            class="menu-item menu-item-type-custom menu-item-object-custom menu-item-1021739">
-                                            <a href="#location">Location</a>
-                                        </li>
-                                        @if (!empty($post->content))
-                                            <li id="menu-item-1020419"
-                                                class="menu-item menu-item-type-custom menu-item-object-custom menu-item-1021739">
-                                                <a href="#overview">Overview</a>
-                                            </li>
-                                        @endif
-                                        @if ($aboutGroups->count())
-                                            <li id="menu-item-1022182"
-                                                class="menu-item menu-item-type-custom menu-item-object-custom menu-item-1021739">
-                                                <a href="#about">About</a>
-                                            </li>
-                                        @endif
-                                        @if ($photos->count())
-                                            <li id="menu-item-1020421"
-                                                class="menu-item menu-item-type-custom menu-item-object-custom menu-item-1021739">
-                                                <a target="_blank" href="#photos">Photos</a>
-                                            </li>
-                                        @endif
-                                        @if ($menus->count() || !empty($products))
-                                            <li id="menu-item-1020421"
-                                                class="menu-item menu-item-type-custom menu-item-object-custom menu-item-1021739">
-                                                <a target="_blank" href="#menu">Menu</a>
-                                            </li>
-                                        @endif
-                                        @if (!empty($comments) && collect($comments)->count())
-                                            <li id="menu-item-1021120"
-                                                class="menu-item menu-item-type-custom menu-item-object-custom menu-item-1021739">
-                                                <a href="#reviews">Reviews</a>
-                                            </li>
-                                        @endif
-                                    </ul>
+            </div>
+        </div>
+
+        @php
+            $relatesList = collect($relates ?? [])
+                ->filter(fn ($item) => (int) ($item->id ?? 0) !== (int) $post->id)
+                ->values();
+        @endphp
+        @if ($relatesList->count())
+            <section id="related" class="page-section brand-related section-amenities_list wow animated">
+                <div class="section-inner background-graphics both wow animated">
+                    <div class="container-medium">
+                        <div class="intro-heading align-heading-icon-middle wow animated">
+                            <div class="heading-content">
+                                <div class="heading-icon-group">
+                                    <div class="heading-icon heading-icon-left icon-color-red"></div>
                                 </div>
-                                @foreach ($menus_footer as $menu)
-                                    @php
-                                        $childs = getMenuParent($menu->id, 1);
-                                    @endphp @continue(empty($childs))
-                                    <div class="menu-column">
-                                        <h3>{{ $menu->title }}</h3>
-                                        <ul id="menu-our-company-1" class="">
-                                            @foreach ($childs as $child)
-                                                <li
-                                                    class="menu-item menu-item-type-post_type menu-item-object-page menu-item-1020628">
-                                                    <a href="{{ $child->link }}">{{ $child->title }}</a>
-                                                </li>
-                                            @endforeach
-                                        </ul>
+                                <div class="heading-titles title-graphic-">
+                                    <h2 class="intro-title">More restaurants</h2>
+                                </div>
+                                <div class="heading-icon-group">
+                                    <div class="heading-icon heading-icon-right icon-color-red"></div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="brand-related-carousel-wrap">
+                            <div class="brand-related-carousel brand-related-slider"
+                                aria-label="More restaurants">
+                                @foreach ($relatesList as $item)
+                                    <div class="brand-related-slide">
+                                        <article class="brand-related-card">
+                                    <a href="{{ route('post', $item->slug) }}" class="brand-related-card__link"
+                                        title="{{ $item->title }}">
+                                        <div class="brand-related-card__img">
+                                            <img src="{{ getImageThumb($item->thumbnail) }}"
+                                                alt="{{ $item->title }}" loading="lazy">
+                                        </div>
+                                        <div class="brand-related-card__body">
+                                            <h3 class="brand-related-card__name">{{ $item->title }}</h3>
+                                            @if (!empty($item->address))
+                                                @php
+                                                    $relatedAddress = trim(
+                                                        str_replace(['Address', 'address'], '', $item->address),
+                                                    );
+                                                @endphp
+                                                @if ($relatedAddress !== '')
+                                                    <p class="brand-related-card__meta">{{ $relatedAddress }}</p>
+                                                @endif
+                                            @endif
+                                        </div>
+                                    </a>
+                                        </article>
                                     </div>
                                 @endforeach
-                                <div class="menu-column mobile-socials-column">
-                                    <h3>Connect</h3>
-                                    <div class="footer-socials">
-                                        <ul>
-                                            <li><a href="#" target="_blank"><i
-                                                        class="fa-classic fa-brands fa-instagram"
-                                                        aria-hidden="true"></i><span class="screen-reader-text">Visit
-                                                        us on Instagram</span></a>
-                                            <li><a href="#" target="_blank"><i
-                                                        class="fa-classic fa-brands fa-facebook-f"
-                                                        aria-hidden="true"></i><span class="screen-reader-text">Visit
-                                                        us on Facebook</span></a>
-                                            <li><a href="#" target="_blank"><i
-                                                        class="fa-classic fa-brands fa-tiktok"
-                                                        aria-hidden="true"></i><span class="screen-reader-text">Visit
-                                                        us on Tiktok</span></a></li>
-                                        </ul>
-                                    </div>
-                                </div>
                             </div>
                         </div>
                     </div>
                 </div>
-                <div class="footer-links">
-                    <div class="container-medium">
-                        <ul id="menu-footer-links" class="">
-                            <li id="menu-item-1020650"
-                                class="menu-item menu-item-type-post_type menu-item-object-page menu-item-1020650"><a
-                                    href="#">Accessibility</a></li>
-                            <li id="menu-item-214"
-                                class="menu-item menu-item-type-post_type menu-item-object-page menu-item-privacy-policy menu-item-214">
-                                <a rel="privacy-policy" href="#">Privacy terms</a>
-                            </li>
-                            <li id="menu-item-1021304"
-                                class="menu-item menu-item-type-post_type menu-item-object-page menu-item-1021304"><a
-                                    href="#">Terms &amp;
-                                    Conditions</a></li>
-                            <li id="menu-item-1022260"
-                                class="menu-item menu-item-type-post_type menu-item-object-page menu-item-1022260"><a
-                                    href="#">Rewards Terms and Conditions</a></li>
-                        </ul>
+            </section>
+        @endif
+
+        <footer id="footer" class="site-footer" role="contentinfo">
+            <div class="container-medium">
+                <div class="footer-wrapper">
+                    <div class="menu-list-wrapper brand-footer-grid">
+                            <div class="menu-column menu-column--brand">
+                                <a href="{{ url('/') }}" class="footer-brand-link"
+                                    aria-label="{{ $siteName }}">
+                                    @if (!empty($footerLogoImg))
+                                        <img class="footer-brand-logo__img" src="{{ $footerLogoImg }}"
+                                            alt="{{ $siteName }}" width="180" height="auto" loading="lazy">
+                                    @else
+                                        <span
+                                            class="footer-logo__text footer-logo__text--large">{{ $headerTitle }}</span>
+                                    @endif
+                                </a>
+                                @if (!empty($config_website->content_footer))
+                                    <div class="footer-brand-copy">
+                                        {!! $config_website->content_footer !!}
+                                    </div>
+                                @endif
+                            </div>
+                            <div class="menu-column menu-column--page">
+                                <h3>On this page</h3>
+                                <ul id="menu-footer-menu-2" class="">
+                                    @if ($aboutGroups->count())
+                                        <li><a href="#about">About</a></li>
+                                    @endif
+                                    @if (!empty($post->content))
+                                        <li><a href="#overview">Overview</a></li>
+                                    @endif
+                                    @if ($photos->count())
+                                        <li><a href="#photos">Photos</a></li>
+                                    @endif
+                                    @if ($menus->count() || $productList->count())
+                                        <li><a href="#menu">Menu</a></li>
+                                    @endif
+                                    @if (!empty($comments) && collect($comments)->count())
+                                        <li><a href="#reviews">Reviews</a></li>
+                                    @endif
+                                    <li><a href="#location">Location</a></li>
+                                </ul>
+                            </div>
+                            @if (!empty($menus_footer) && count($menus_footer))
+                                <div class="menu-column menu-column--about">
+                                    <h3>About Us</h3>
+                                    <ul class="footer-nav">
+                                        @foreach ($menus_footer as $menu)
+                                            <li>
+                                                <a href="{{ $menu->link }}" title="{{ $menu->title }}">
+                                                    {{ $menu->title }}
+                                                </a>
+                                            </li>
+                                        @endforeach
+                                    </ul>
+                                </div>
+                            @endif
+                            <div class="menu-column menu-column--business">
+                                <h3>Do Business With Us</h3>
+                                @if (!empty($footerEmail))
+                                    <p class="footer-business-email">
+                                        Email :
+                                        <a href="mailto:{{ $footerEmail }}">{{ $footerEmail }}</a>
+                                    </p>
+                                @endif
+                                <ul class="brand-footer-socials social-icon-one" aria-label="Social media">
+                                    @foreach ($footerSocials as $social)
+                                        @php
+                                            $socialKey = $social['key'];
+                                            $socialUrl = '#';
+                                            if (
+                                                !empty($config_social) &&
+                                                !str_starts_with($socialKey, '_') &&
+                                                !empty($config_social->{$socialKey} ?? null)
+                                            ) {
+                                                $socialUrl = $config_social->{$socialKey};
+                                            }
+                                        @endphp
+                                        <li>
+                                            <a href="{{ $socialUrl }}"
+                                                @if ($socialUrl !== '#') target="_blank" rel="noopener noreferrer" @endif
+                                                aria-label="{{ $social['label'] }}">
+                                                <i class="fa {{ $social['icon'] }}" aria-hidden="true"></i>
+                                            </a>
+                                        </li>
+                                    @endforeach
+                                </ul>
+                            </div>
                     </div>
                 </div>
-                <div class="footer-copyrights">&copy; {{ $siteName }} {{ date('Y') }}</div>
-            </footer>
-            < !-- #colophon -->
+            </div>
+            <div class="footer-copyrights">&copy; {{ $siteName }} {{ date('Y') }}. All rights reserved.</div>
+        </footer>
     </div>
-    < !-- #page -->
+
+    <div class="brand-mobile-order-bar" role="navigation" aria-label="Quick order">
+        <a class="bt" href="javascript:void(0);">Order Now</a>
+        <a class="bt bt-green" href="javascript:void(0);">Catering</a>
+    </div>
+
         <script id="pace-js" src="{{ $brand2('js/pace.js') }}"></script>
         <script id="wow-js" src="{{ $brand2('js/wow.min.js') }}"></script>
         <script id="slick-js" src="{{ $brand2('js/slick.min.js') }}"></script>
@@ -882,36 +923,84 @@
         <script id="underscore-js" src="{{ $brand2('js/underscore.min.js') }}"></script>
         <script>
             jQuery(function($) {
+                var reviewArrowPrev =
+                    '<button type="button" class="slick-prev review-slick-arrow" aria-label="Previous"><span class="review-slick-arrow__icon" aria-hidden="true"></span></button>';
+                var reviewArrowNext =
+                    '<button type="button" class="slick-next review-slick-arrow" aria-label="Next"><span class="review-slick-arrow__icon" aria-hidden="true"></span></button>';
+                var relatedArrowPrev =
+                    '<button type="button" class="slick-prev related-slick-arrow" aria-label="Previous restaurants"><span class="related-slick-arrow__icon" aria-hidden="true"></span></button>';
+                var relatedArrowNext =
+                    '<button type="button" class="slick-next related-slick-arrow" aria-label="Next restaurants"><span class="related-slick-arrow__icon" aria-hidden="true"></span></button>';
+
                 var $reviewsSlider = $('.reviews-comments-slider');
-                if (!$reviewsSlider.length) {
-                    return;
+                if ($reviewsSlider.length) {
+                    $reviewsSlider.slick({
+                        slidesToShow: 3,
+                        slidesToScroll: 1,
+                        dots: true,
+                        arrows: true,
+                        autoplay: true,
+                        autoplaySpeed: 5000,
+                        pauseOnHover: true,
+                        infinite: true,
+                        adaptiveHeight: true,
+                        prevArrow: reviewArrowPrev,
+                        nextArrow: reviewArrowNext,
+                        responsive: [{
+                            breakpoint: 768,
+                            settings: {
+                                slidesToShow: 1,
+                                slidesToScroll: 1,
+                                arrows: false,
+                                centerMode: true,
+                                centerPadding: '20px',
+                                dots: true,
+                                infinite: true,
+                                adaptiveHeight: true
+                            }
+                        }]
+                    });
                 }
-                $reviewsSlider.slick({
-                    slidesToShow: 3,
-                    slidesToScroll: 1,
-                    dots: true,
-                    arrows: true,
-                    autoplay: true,
-                    autoplaySpeed: 5000,
-                    pauseOnHover: true,
-                    infinite: true,
-                    adaptiveHeight: true,
-                    prevArrow: '<button type="button" class="slick-prev review-slick-arrow" aria-label="Previous reviews"><span class="review-slick-arrow__icon" aria-hidden="true"></span></button>',
-                    nextArrow: '<button type="button" class="slick-next review-slick-arrow" aria-label="Next reviews"><span class="review-slick-arrow__icon" aria-hidden="true"></span></button>',
-                    responsive: [{
-                        breakpoint: 768,
-                        settings: {
-                            slidesToShow: 1,
-                            slidesToScroll: 1,
-                            arrows: false,
-                            centerMode: true,
-                            centerPadding: '20px',
-                            dots: true,
-                            infinite: true,
-                            adaptiveHeight: true
-                        }
-                    }]
-                });
+
+                var $relatedSlider = $('.brand-related-slider');
+                if ($relatedSlider.length) {
+                    var relatedCount = $relatedSlider.children().length;
+                    var $relatedWrap = $relatedSlider.closest('.brand-related-carousel-wrap');
+                    $relatedSlider.slick({
+                        slidesToShow: Math.min(3, relatedCount),
+                        slidesToScroll: 1,
+                        dots: false,
+                        arrows: true,
+                        appendArrows: $relatedWrap,
+                        autoplay: relatedCount > 1,
+                        autoplaySpeed: 4500,
+                        pauseOnHover: true,
+                        infinite: relatedCount > 3,
+                        prevArrow: relatedArrowPrev,
+                        nextArrow: relatedArrowNext,
+                        responsive: [{
+                                breakpoint: 992,
+                                settings: {
+                                    slidesToShow: Math.min(2, relatedCount),
+                                    slidesToScroll: 1,
+                                    infinite: relatedCount > 2
+                                }
+                            },
+                            {
+                                breakpoint: 768,
+                                settings: {
+                                    slidesToShow: 1,
+                                    slidesToScroll: 1,
+                                    arrows: false,
+                                    centerMode: relatedCount > 1,
+                                    centerPadding: '22px',
+                                    dots: false,
+                                    infinite: relatedCount > 1
+                                }
+                            }
+                        ]
+                    });
+                }
             });
         </script>
 </body>

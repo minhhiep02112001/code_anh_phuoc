@@ -6,6 +6,13 @@
 
         $publish_at = \Carbon\Carbon::parse($post->publish_at);
         $updated_at = \Carbon\Carbon::parse($post->updated_at);
+        $schemaDescription = '';
+        if (!empty($post->content)) {
+            $schemaDescription = \Illuminate\Support\Str::limit(
+                trim(preg_replace('/\s+/', ' ', strip_tags($post->content))),
+                500,
+            );
+        }
 
     @endphp
     <script type="application/ld+json">
@@ -17,6 +24,9 @@
   "url": "{{ route('post', [$post->slug]) }}",
   "image": "{{ convertPathImage($post->thumbnail) }}",
   "telephone": "{{ $post->phone }}",
+  @if (!empty($schemaDescription))
+  "description": {!! json_encode($schemaDescription, JSON_UNESCAPED_UNICODE) !!},
+  @endif
   "address": {
     "@type": "PostalAddress",
     "streetAddress": "{{ trim($address[0]??'') }}",
