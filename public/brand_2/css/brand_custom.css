@@ -45,6 +45,13 @@
   }
 }
 
+#side-menu .bottom-wrapper .footer-socials svg {
+  width: 0.95em;
+  height: 0.95em;
+  fill: currentColor;
+  display: block;
+}
+
 .brand-location-page .site-header .logo {
   display: inline-flex;
   align-items: center;

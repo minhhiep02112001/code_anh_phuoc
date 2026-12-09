@@ -39,6 +39,20 @@ $footerSocials = [
 ['key' => '_dribbble', 'icon' => 'fa-dribbble', 'label' => 'Dribbble'],
 ['key' => '_google', 'icon' => 'fa-google', 'label' => 'Google'],
 ];
+$sideSocials = collect([
+['key' => 'instagram', 'icon' => 'fa-instagram', 'label' => 'Instagram'],
+['key' => 'facebook', 'icon' => 'fa-facebook', 'label' => 'Facebook'],
+['key' => 'tiktok', 'icon' => 'tiktok', 'label' => 'TikTok'],
+['key' => 'youtobe', 'icon' => 'fa-youtube', 'label' => 'YouTube'],
+['key' => 'twitter', 'icon' => 'fa-twitter', 'label' => 'Twitter'],
+])->map(function ($social) use ($config_social) {
+$url = trim((string) ($config_social->{$social['key']} ?? ''));
+if ($url === '' || $url === '#') {
+return null;
+}
+$social['url'] = $url;
+return $social;
+})->filter()->values();
 $footerLogoImg = getImageThumb($config_website->logo_footer ?? ($config_website->logo_header ?? ''));
 @endphp
 
@@ -308,23 +322,29 @@ $footerLogoImg = getImageThumb($config_website->logo_footer ?? ($config_website-
                             <div class="bottom-wrapper">
                                 <a class="bt" href="javascript:void(0);" target="_self">Order
                                     Now</a>
+                                @if ($sideSocials->count())
                                 <div class="footer-socials">
                                     <ul>
-                                        <li><a href="#"><i
-                                                    class="fa-classic fa-brands fa-instagram"
-                                                    aria-hidden="true"></i><span class="screen-reader-text">Visit us
-                                                    on Instagram</span></a>
-                                        <li><a href="#"><i
-                                                    class="fa-classic fa-brands fa-facebook-f"
-                                                    aria-hidden="true"></i><span class="screen-reader-text">Visit us
-                                                    on Facebook</span></a>
-                                        <li><a href="#"><i
-                                                    class="fa-classic fa-brands fa-tiktok"
-                                                    aria-hidden="true"></i><span class="screen-reader-text">Visit us
-                                                    on Tiktok</span></a>
+                                        @foreach ($sideSocials as $social)
+                                        <li>
+                                            <a href="{{ $social['url'] }}"
+                                                aria-label="{{ $social['label'] }}">
+                                                @if ($social['icon'] === 'tiktok')
+                                                <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+                                                    <path
+                                                        d="M14.5 3c.5 2.6 2 4.4 4.5 4.7v2.6c-1.5.1-2.9-.4-4.1-1.3v6.4c0 3.4-2.7 6.1-6.1 6.1S2.7 18.8 2.7 15.4c0-3.3 2.6-5.9 5.9-6.1v2.7c-1.7.2-3 1.6-3 3.4 0 1.9 1.5 3.4 3.4 3.4s3.4-1.5 3.4-3.4V3h2.1z" />
+                                                </svg>
+                                                @else
+                                                <i class="fa {{ $social['icon'] }}" aria-hidden="true"></i>
+                                                @endif
+                                                <span class="screen-reader-text">Visit us on
+                                                    {{ $social['label'] }}</span>
+                                            </a>
                                         </li>
+                                        @endforeach
                                     </ul>
                                 </div>
+                                @endif
                             </div>
                         </div>
                     </div>
