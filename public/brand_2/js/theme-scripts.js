@@ -597,8 +597,8 @@
       var href = $link.attr("href") || "";
 
       if (
-        $link.is("[data-fancybox]") ||
-        $link.closest(".photos-grid").length ||
+        $link.is("[data-fancybox], .brand-related-card__link") ||
+        $link.closest(".photos-grid, .brand-related").length ||
         /\.(jpe?g|png|gif|webp|avif|bmp|svg)(\?|#|$)/i.test(href)
       ) {
         return;
