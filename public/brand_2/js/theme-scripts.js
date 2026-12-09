@@ -597,6 +597,7 @@
       var href = $link.attr("href") || "";
 
       if (
+        document.body.classList.contains("brand-location-page") ||
         $link.is("[data-fancybox], .brand-related-card__link") ||
         $link.closest(".photos-grid, .brand-related").length ||
         /\.(jpe?g|png|gif|webp|avif|bmp|svg)(\?|#|$)/i.test(href)

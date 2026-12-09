@@ -1,5 +1,5 @@
 ﻿@php
-$version = '1.0.1';
+$version = '1.0.2';
 $medias = $post->media->all();
 $photos = collect($medias)->where('type', 'photo')->values();
 $menus = collect($medias)->where('type', 'menu')->values();
@@ -259,7 +259,7 @@ $footerLogoImg = getImageThumb($config_website->logo_footer ?? ($config_website-
                                         stroke="#D01240" stroke-width="3" stroke-linejoin="round" />
                                 </svg> </a>
                             <div class="top-wrapper">
-                                <a class="bt" href="javascript:void(0);" target="_blank"><span>Order
+                                <a class="bt" href="javascript:void(0);"><span>Order
                                         Now</span></a>
                                 <ul id="menu-footer-menu-1" class="">
                                     <li id="menu-item-1020624"
@@ -310,15 +310,15 @@ $footerLogoImg = getImageThumb($config_website->logo_footer ?? ($config_website-
                                     Now</a>
                                 <div class="footer-socials">
                                     <ul>
-                                        <li><a href="#" target="_blank" rel="noopener noreferrer"><i
+                                        <li><a href="#"><i
                                                     class="fa-classic fa-brands fa-instagram"
                                                     aria-hidden="true"></i><span class="screen-reader-text">Visit us
                                                     on Instagram</span></a>
-                                        <li><a href="#" target="_blank" rel="noopener noreferrer"><i
+                                        <li><a href="#"><i
                                                     class="fa-classic fa-brands fa-facebook-f"
                                                     aria-hidden="true"></i><span class="screen-reader-text">Visit us
                                                     on Facebook</span></a>
-                                        <li><a href="#" target="_blank" rel="noopener noreferrer"><i
+                                        <li><a href="#"><i
                                                     class="fa-classic fa-brands fa-tiktok"
                                                     aria-hidden="true"></i><span class="screen-reader-text">Visit us
                                                     on Tiktok</span></a>
@@ -391,9 +391,9 @@ $footerLogoImg = getImageThumb($config_website->logo_footer ?? ($config_website-
                                                 <h1 class="hero-title">{{ $post->title }}</h1>
 
                                                 <div class="hero-ctas">
-                                                    <a class="bt" href="javascript:void(0);" target="_blank">Order
+                                                    <a class="bt" href="javascript:void(0);">Order
                                                         Now</a>
-                                                    <a class="bt bt-green" href="javascript:void(0);" target="_blank">Order
+                                                    <a class="bt bt-green" href="javascript:void(0);">Order
                                                         Catering</a>
                                                 </div>
                                             </div>
@@ -437,8 +437,7 @@ $footerLogoImg = getImageThumb($config_website->logo_footer ?? ($config_website-
                                             </p>
                                             @endif
                                             <div class="cta-link">
-                                                <a href="{{ $postMapLink }}" target="_blank"
-                                                    rel="noopener noreferrer">Get Directions</a>
+                                                <a href="{{ $postMapLink }}">Get Directions</a>
                                             </div>
                                         </div>
                                     </div>
@@ -885,7 +884,6 @@ $footerLogoImg = getImageThumb($config_website->logo_footer ?? ($config_website-
                                 @endphp
                                 <li>
                                     <a href="{{ $socialUrl }}"
-                                        @if ($socialUrl !=='#' ) target="_blank" rel="noopener noreferrer" @endif
                                         aria-label="{{ $social['label'] }}">
                                         <i class="fa {{ $social['icon'] }}" aria-hidden="true"></i>
                                     </a>
