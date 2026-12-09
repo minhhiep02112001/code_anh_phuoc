@@ -1,5 +1,5 @@
 ﻿@php
-$version = '1.0.2';
+$version = '1.0.3';
 $medias = $post->media->all();
 $photos = collect($medias)->where('type', 'photo')->values();
 $menus = collect($medias)->where('type', 'menu')->values();
