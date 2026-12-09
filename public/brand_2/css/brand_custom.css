@@ -816,6 +816,16 @@
   display: none;
 }
 
+@media (max-width: 1023px) {
+  .brand-location-page {
+    --fzls-header-height: 79px;
+  }
+
+  .brand-location-page .fzls-ordering-bar {
+    display: none;
+  }
+}
+
 @media (max-width: 767px) {
   .brand-location-page .container-medium,
   .brand-location-page .section-image_content .container {
@@ -914,7 +924,7 @@
   }
 
   .brand-location-page .fzls-ordering-bar {
-    margin-bottom: 0;
+    display: none;
   }
 
   .brand-location-page .site-content .page-section {
