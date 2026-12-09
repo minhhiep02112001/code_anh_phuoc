@@ -590,9 +590,21 @@
       }
     });
 
-    // Open external links in new tab
+    // Open external links in new tab. Photo and menu images stay on this page
+    // (Fancybox lightbox) instead of leaving for the media host.
     $(document).on("click", "a", function (e) {
-      if (validURL($(this).attr("href"))) {
+      var $link = $(this);
+      var href = $link.attr("href") || "";
+
+      if (
+        $link.is("[data-fancybox]") ||
+        $link.closest(".photos-grid").length ||
+        /\.(jpe?g|png|gif|webp|avif|bmp|svg)(\?|#|$)/i.test(href)
+      ) {
+        return;
+      }
+
+      if (validURL(href)) {
         var domain_regex = new RegExp("/" + window.location.host + "/");
 
         if (!domain_regex.test(this.href)) {

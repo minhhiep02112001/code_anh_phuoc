@@ -899,9 +899,9 @@
         </footer>
     </div>
 
-    <div class="brand-mobile-order-bar" role="navigation" aria-label="Quick order">
-        <a class="bt" href="javascript:void(0);">Order Now</a>
-        <a class="bt bt-green" href="javascript:void(0);">Catering</a>
+    <div class="brand-mobile-order-bar" role="navigation" aria-label="Menu">
+        <a class="bt" href="#menu">View Menu</a>
+        <a class="bt bt-green" href="#menu">Order Online</a>
     </div>
 
         <script id="pace-js" src="{{ $brand2('js/pace.js') }}"></script>

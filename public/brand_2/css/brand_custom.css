@@ -29,6 +29,7 @@
   .brand-location-page .site-header .header-menu {
     display: flex;
     align-items: center;
+    flex-shrink: 0;
     margin-left: auto;
     padding-left: 0.5rem;
   }
@@ -48,13 +49,14 @@
   display: inline-flex;
   align-items: center;
   min-width: 0;
-  max-width: clamp(6.5rem, 28vw, 15rem);
-  flex: 0 1 auto;
+  max-width: none;
+  flex: 1 1 auto;
+  overflow: hidden;
   text-decoration: none;
 }
 
 .brand-location-page .site-header .logo--post-title {
-  max-width: clamp(7rem, 32vw, 17rem);
+  max-width: none;
 }
 
 .brand-location-page .site-header .logo img {
