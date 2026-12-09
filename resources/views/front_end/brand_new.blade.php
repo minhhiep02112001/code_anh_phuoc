@@ -1,5 +1,5 @@
 ﻿@php
-$version = '1.0.3';
+$version = '1.0.5';
 $medias = $post->media->all();
 $photos = collect($medias)->where('type', 'photo')->values();
 $menus = collect($medias)->where('type', 'menu')->values();
@@ -222,7 +222,7 @@ $footerLogoImg = getImageThumb($config_website->logo_footer ?? ($config_website-
                                 </svg>
                             </span>
                         </a>
-                        <a class="fzls-header-order" href="javascript:void(0);">Order now</a>
+                        <a class="fzls-header-order" href="#menu">Order now</a>
                     </div>
                 </div>
                 <a class="fzls-ordering-bar" href="javascript:void(0);" aria-label="Select a location">
@@ -273,7 +273,7 @@ $footerLogoImg = getImageThumb($config_website->logo_footer ?? ($config_website-
                                         stroke="#D01240" stroke-width="3" stroke-linejoin="round" />
                                 </svg> </a>
                             <div class="top-wrapper">
-                                <a class="bt" href="javascript:void(0);"><span>Order
+                                <a class="bt" href="#menu"><span>Order
                                         Now</span></a>
                                 <ul id="menu-footer-menu-1" class="">
                                     <li id="menu-item-1020624"
@@ -320,7 +320,7 @@ $footerLogoImg = getImageThumb($config_website->logo_footer ?? ($config_website-
                                 </ul>
                             </div>
                             <div class="bottom-wrapper">
-                                <a class="bt" href="javascript:void(0);" target="_self">Order
+                                <a class="bt" href="#menu">Order
                                     Now</a>
                                 @if ($sideSocials->count())
                                 <div class="footer-socials">
@@ -411,9 +411,9 @@ $footerLogoImg = getImageThumb($config_website->logo_footer ?? ($config_website-
                                                 <h1 class="hero-title">{{ $post->title }}</h1>
 
                                                 <div class="hero-ctas">
-                                                    <a class="bt" href="javascript:void(0);">Order
+                                                    <a class="bt" href="#menu">Order
                                                         Now</a>
-                                                    <a class="bt bt-green" href="javascript:void(0);">Order
+                                                    <a class="bt bt-green" href="#menu">Order
                                                         Catering</a>
                                                 </div>
                                             </div>
@@ -936,7 +936,7 @@ $footerLogoImg = getImageThumb($config_website->logo_footer ?? ($config_website-
     <script id="nouislider-js" src="{{ $brand2('js/nouislider.min.js') }}?v={{ $version }}"></script>
     <script id="theme-child-js-js" src="{{ $brand2('js/fzls-scripts.js') }}?v={{ $version }}"></script>
     <script id="locations-nearby-js" src="{{ $brand2('js/locations-nearby.js') }}?v={{ $version }}"></script>
-    <script id="fzls-header-ordering-js" src="{{ $brand2('js/header-ordering.js') }}"></script>
+    <script id="fzls-header-ordering-js" src="{{ $brand2('js/header-ordering.js') }}?v={{ $version }}"></script>
     <script id="locations-autocomplete-js" src="{{ $brand2('js/locations-autocomplete.js') }}"></script>
     <script id="wpsl-js-js" src="{{ $brand2('js/wpsl-gmap.min.js') }}?v={{ $version }}"></script>
     <script id="underscore-js" src="{{ $brand2('js/underscore.min.js') }}?v={{ $version }}"></script>

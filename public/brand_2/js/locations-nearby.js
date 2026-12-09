@@ -5,7 +5,7 @@ jQuery(document).ready(function ($) {
 	// read user geolocation and update nearby location
 	// The store locator page asks for location itself. A second prompt here
 	// cancels the browser permission dialog before the visitor can answer.
-	if (!readCookie("location_shared") && !document.querySelector('.owl-sl-page')) {
+	if (!readCookie("location_shared") && !document.querySelector('.owl-sl-page') && !document.body.classList.contains('brand-location-page')) {
 		console.log("determine");
 		getUserLocation();
 	}

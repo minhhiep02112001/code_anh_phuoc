@@ -65,12 +65,16 @@
         }
 
         if (order) {
-            order.setAttribute('href', data && data.url_order_online ? data.url_order_online : locationsUrl);
+            order.setAttribute('href', document.body.classList.contains('brand-location-page')
+                ? '#menu'
+                : (data && data.url_order_online ? data.url_order_online : locationsUrl));
             order.removeAttribute('target');
             order.removeAttribute('rel');
         }
 
-        pointOrderNowControls(data && data.url_order_online ? data.url_order_online : '');
+        if (!document.body.classList.contains('brand-location-page')) {
+            pointOrderNowControls(data && data.url_order_online ? data.url_order_online : '');
+        }
     }
 
     function isGenericOrderNow(node) {
@@ -314,7 +318,7 @@
             return;
         }
         var control = event.target.closest('a, button');
-        if (control && isGenericOrderNow(control) && confirmSavedStore(control)) {
+        if (!document.body.classList.contains('brand-location-page') && control && isGenericOrderNow(control) && confirmSavedStore(control)) {
             event.preventDefault();
             event.stopPropagation();
         }
@@ -371,7 +375,9 @@
     window.addEventListener('resize', syncHeaderHeight);
     installOpenCTA();
     applyOrdering(readOrdering());
-    promptClosestLocation();
+    if (!document.body.classList.contains('brand-location-page')) {
+        promptClosestLocation();
+    }
     syncHeaderHeight();
     window.addEventListener('load', function () {
         installOpenCTA();
