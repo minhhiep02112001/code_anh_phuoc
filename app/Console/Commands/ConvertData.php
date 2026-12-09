@@ -150,8 +150,7 @@ class ConvertData extends Command
             $thumb =  $this->resizeGoogleImageUrl($item->crawler_href);
 
             if (!empty($thumb)) {
-                $path = saveImageUrlStorage($thumb, "photos/images/{$post->slug}", "{$item->type}-{$item->id}.jpg");
-               dd($path, $thumb);
+                $path = saveImageUrlStorage($thumb, "photos/images/{$post->slug}", "{$item->type}-{$item->id}.jpg"); 
                 if (empty($path)) {
                     DB::table('st_post_images')->where('id', $item->id)->delete();
                     continue;
