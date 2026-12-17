@@ -101,10 +101,6 @@ class ConvertData extends Command
                 'relate_id' => $post->id
             ]);
 
-            Comment::where('crawler_id', $data->id)->update([
-                'data_id' => $post->id
-            ]);
-
             if (!empty($data->time_open)) {
                 $data_update['time_open']  = convertTimeOpen($data->time_open);
             }
@@ -174,18 +170,6 @@ class ConvertData extends Command
             $this->convertImageThumbnail($post->id, $post->thumbnail);
         }
     }
-
-    // php artisan convert:data --function=convertSlugCrawler
-    public function convertSlugCrawler()
-    {
-        $allPost = Crawler::where('slug', '')->orWhere('slug', null)->get();
-        foreach ($allPost as $post) {
-            $post->slug = \Str::slug($post->key_word);
-            $post->save();
-            echo "\nDone {$post->key_word}";
-        }
-    }
-
 
     // php artisan convert:data --function=convertComment
     public function convertComment()
