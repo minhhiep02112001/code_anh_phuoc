@@ -57,7 +57,7 @@ class ConvertData extends Command
     // php artisan convert:data --function=updatePost
     public function updatePost()
     {
-        $datas = Crawler::where(['is_status' => 1])->get();
+        $datas = Crawler::where(['is_status' => 1])->limit(15)->get();
 
         foreach ($datas as $data) {
             echo "\n\n Start: {$data->key_word}";
