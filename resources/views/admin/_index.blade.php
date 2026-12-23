@@ -34,8 +34,7 @@
         <meta name="csrf_token" content="{{ csrf_token() }}">
         <script>
             window.APP_URL = "{{ url('/') }}";
-            window.MEDIA_URL = "{{ url('/') }}/";
-            window.SERVICE_UPLOAD_FILE = "{{ route('upload.file') }}";
+            window.MEDIA_URL = "{{ url('/') }}/"; 
             window.SERVICE_FILEMANAGER = "{{ route('unisharp.lfm.show') }}";
         </script>
         <!-- Title Page-->
