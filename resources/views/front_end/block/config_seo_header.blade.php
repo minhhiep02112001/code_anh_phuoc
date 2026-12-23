@@ -33,6 +33,14 @@
     @if (!empty($page->schema))
         {!! $page->schema ?? '' !!}
     @endif
+    <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-5055869257411388"
+        crossorigin="anonymous"></script>
+    <!-- ADS Hiển Thị -->
+    <ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-5055869257411388" data-ad-slot="7695154742"
+        data-ad-format="auto" data-full-width-responsive="true"></ins>
+    <script>
+        (adsbygoogle = window.adsbygoogle || []).push({});
+    </script>
 @else
     @php
         $meta_title = $config_seo->meta_title ?? '';
