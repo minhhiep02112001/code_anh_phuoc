@@ -79,5 +79,6 @@ class Kernel extends HttpKernel
         'doNotCacheResponse' => \Spatie\ResponseCache\Middlewares\DoNotCacheResponse::class,
         'cacheResponse' => \Spatie\ResponseCache\Middlewares\CacheResponse::class,
         'redirect_301' => \App\Http\Middleware\Redirect_301::class,
+        'post.trailing_slash' => \App\Http\Middleware\EnforcePostTrailingSlash::class,
     ];
 }

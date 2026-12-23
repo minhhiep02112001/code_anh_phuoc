@@ -139,10 +139,15 @@ Route::get('/feeds/rssxxx.xml', [App\Http\Controllers\FeedController::class, 'rs
 
 
 Route::group([
-    'middleware' => ['redirect_301']
+    'middleware' => ['redirect_301', 'post.trailing_slash']
 ], function () {
-    Route::any('/', [App\Http\Controllers\HomeController::class, 'dashboard'])->name('homepage')->middleware('cacheResponse:300');
+    // Trang chủ: URI `/` — luôn có dấu / sau domain (vd. https://site.com/)
+    Route::match(['get', 'post', 'head'], '/', [App\Http\Controllers\HomeController::class, 'dashboard'])
+        ->name('homepage')
+        ->middleware('cacheResponse:300');
     // Route::get('/search', [App\Http\Controllers\HomeController::class, 'search'])->name('search');
     Route::get('/{slug}.html', [App\Http\Controllers\HomeController::class, 'page'])->name('page')->where(['slug' => '[a-z0-9-_]+', 'id' => '[0-9]+']);
-    Route::get('{slug}', [App\Http\Controllers\HomeController::class, 'post'])->where('slug', '[a-z0-9-_]+')->name('post');
+    Route::get('/{slug}', [App\Http\Controllers\HomeController::class, 'post'])
+        ->where('slug', '[a-z0-9-_]+')
+        ->name('post');
 });

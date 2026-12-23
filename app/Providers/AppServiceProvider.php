@@ -2,6 +2,7 @@
 
 namespace App\Providers;
 
+use App\Routing\TrailingSlashUrlGenerator;
 use Carbon\Carbon;
 use Illuminate\Pagination\Paginator;
 use Illuminate\Support\ServiceProvider;
@@ -27,6 +28,10 @@ class AppServiceProvider extends ServiceProvider
      */
     public function boot()
     { 
+        $this->app->extend('url', function ($url) {
+            return new TrailingSlashUrlGenerator($url);
+        });
+
         Carbon::setLocale( env('APP_LANGUAGE', 'en'));
         //
         if (env('APP_ENV') !== 'local') {
