@@ -618,7 +618,14 @@ $footerLogoImg = getImageThumb($config_website->logo_footer ?? ($config_website-
                     </div>
                 </section>
                 @endif
-
+ <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-5055869257411388"
+        crossorigin="anonymous"></script>
+    <!-- ADS Hiển Thị -->
+    <ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-5055869257411388" data-ad-slot="7695154742"
+        data-ad-format="auto" data-full-width-responsive="true"></ins>
+    <script>
+        (adsbygoogle = window.adsbygoogle || []).push({});
+    </script>
                 @if ($menus->count() || $productList->count())
                 <section id="menu" class="page-section section-amenities_list wow animated">
                     <div class="section-inner background-graphics both wow animated">
