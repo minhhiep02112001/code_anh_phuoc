@@ -4,7 +4,7 @@
     $_title = !empty($post)
         ? $post->title
         : preg_replace('/menujoys/i', $brandName, $config_website->website ?? $brandName);
-    $logoPath = getImageThumb($config_website->logo_footer ?? $config_website->logo_header ?? '');
+    $logoPath = getImageThumb($config_website->logo_footer ?? ($config_website->logo_header ?? ''));
     $useWordmark = empty($logoPath) || stripos(basename($logoPath), 'menujoys') !== false;
     $logoUrl = $useWordmark
         ? ''
@@ -21,10 +21,10 @@
             <div class="row g-5">
                 <div class="col-lg-4">
 
-                    <a class="mj-brand mj-brand-light" href="https://menudyy.com"
+                    <a class="mj-brand mj-brand-light" href="{{ env('APP_URL', '/') }}"
                         aria-label="{{ $brandName }} home">
-                            <img class="mj-brand-img" src="{{ $logoPath }}" alt="{{ $brandName }}" width="165"
-                                height="44" />
+                        <img class="mj-brand-img" src="{{ $logoPath }}" alt="{{ $brandName }}" width="165"
+                            height="44" />
 
                     </a>
 
@@ -67,7 +67,8 @@
         </div>
 
         <div class="mj-footer-bottom">
-            <p class="mj-footer-copy">© <span id="mjYear">2026</span> MENUDY | Discovery for Restaurants, Bars and Cafés.</p> 
+            <p class="mj-footer-copy">© <span id="mjYear">2026</span> MENUDY | Discovery for Restaurants, Bars and
+                Cafés.</p>
             @if (!empty($config_social))
                 @include('front_end.block.share_social', [
                     'config_social' => !empty($config_social) ? $config_social : null,
