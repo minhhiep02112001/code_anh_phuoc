@@ -19,6 +19,19 @@ class AppServiceProvider extends ServiceProvider
         foreach (glob(app_path() . '/Helpers/*.php') as $filename) {
             require_once $filename;
         }
+
+        $this->app->singleton('url', function ($app) {
+            $routes = $app['router']->getRoutes();
+            $app->instance('routes', $routes);
+
+            return new TrailingSlashUrlGenerator(
+                $routes,
+                $app->rebinding('request', function ($app, $request) {
+                    $app['url']->setRequest($request);
+                }),
+                $app['config']['app.asset_url']
+            );
+        });
     }
 
     /**
@@ -28,10 +41,6 @@ class AppServiceProvider extends ServiceProvider
      */
     public function boot()
     { 
-        $this->app->extend('url', function ($url) {
-            return new TrailingSlashUrlGenerator($url);
-        });
-
         Carbon::setLocale( env('APP_LANGUAGE', 'en'));
         //
         if (env('APP_ENV') !== 'local') {

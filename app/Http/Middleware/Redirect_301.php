@@ -17,14 +17,23 @@ class Redirect_301
      */
     public function handle(Request $request, Closure $next)
     {
+        if ($request->is('admin', 'admin/*', 'filemanager', 'filemanager/*')) {
+            return $next($request);
+        }
+
         $url = trim($request->url(), '/');
         $url = str_replace('http://', 'https://', $url);
         
-        $check_link = DB::table('st_redirect')->where('url_old', $url)->where('is_status',1)->first();
-        
-        if(!empty($check_link)){
+        try {
+            $check_link = DB::table('st_redirect')->where('url_old', $url)->where('is_status', 1)->first();
+        } catch (\Throwable) {
+            return $next($request);
+        }
+
+        if (! empty($check_link)) {
             return redirect($check_link->url_new, 301);
-        }  
+        }
+
         return $next($request);
     }
 }

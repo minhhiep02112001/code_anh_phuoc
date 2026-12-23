@@ -8,24 +8,34 @@ use Illuminate\Http\Request;
 class EnforcePostTrailingSlash
 {
     /**
-     * Canonical URL cho brand/post: /{slug}/ (301 nếu thiếu slash cuối).
+     * Canonical: trang chủ `/`, brand/post `/{slug}/` (301 nếu thiếu slash cuối).
      */
     public function handle(Request $request, Closure $next)
     {
-        if (in_array($request->method(), ['GET', 'HEAD'], true) && ! $request->is('/')) {
-            $path = $request->path();
+        if (! in_array($request->method(), ['GET', 'HEAD'], true)) {
+            return $next($request);
+        }
 
-            if ($path !== '' && preg_match('#^[a-z0-9-_]+$#', $path)) {
-                $uri = $request->getRequestUri();
-                $pathOnly = strtok($uri, '?') ?: $uri;
+        if ($request->is('admin', 'admin/*', 'filemanager', 'filemanager/*')) {
+            return $next($request);
+        }
 
-                if (! str_ends_with($pathOnly, '/')) {
-                    $suffix = $request->getQueryString();
-                    $target = $pathOnly . '/' . ($suffix ? '?' . $suffix : '');
+        $uri = $request->getRequestUri();
+        $pathOnly = strtok($uri, '?') ?: $uri;
+        $suffix = $request->getQueryString();
+        $queryPart = $suffix ? '?' . $suffix : '';
 
-                    return redirect()->to($target, 301);
-                }
+        if ($request->is('/')) {
+            if ($pathOnly === '') {
+                return redirect()->to('/' . $queryPart, 301);
             }
+
+            return $next($request);
+        }
+
+        $path = $request->path();
+        if ($path !== '' && preg_match('#^[a-z0-9-_]+$#', $path) && ! str_ends_with($pathOnly, '/')) {
+            return redirect()->to($pathOnly . '/' . $queryPart, 301);
         }
 
         return $next($request);

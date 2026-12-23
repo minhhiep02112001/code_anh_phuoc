@@ -44,12 +44,7 @@ Route::group([
     Route::any('/upload', [\UniSharp\LaravelFilemanager\Controllers\UploadController::class, 'upload'])->name('unisharp.lfm.upload');
 });
 
-
-Route::group([
-    // 'middleware' => ['']
-], function () {
-    Route::post('upload-file', [App\Http\Controllers\UploadFileController::class, 'upload'])->name('upload.file');
-});
+ 
 Route::any('admin/login', [App\Http\Controllers\Admin\AuthController::class, 'login'])->name('admin.login');
 
 Route::group([
@@ -148,6 +143,6 @@ Route::group([
     // Route::get('/search', [App\Http\Controllers\HomeController::class, 'search'])->name('search');
     Route::get('/{slug}.html', [App\Http\Controllers\HomeController::class, 'page'])->name('page')->where(['slug' => '[a-z0-9-_]+', 'id' => '[0-9]+']);
     Route::get('/{slug}', [App\Http\Controllers\HomeController::class, 'post'])
-        ->where('slug', '[a-z0-9-_]+')
+        ->where('slug', '(?!(?:admin|filemanager)$)[a-z0-9-_]+')
         ->name('post');
 });
